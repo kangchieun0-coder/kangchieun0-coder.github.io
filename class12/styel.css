@@ -1,0 +1,288 @@
+@charset "UTF-8";
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    display: block;
+    text-decoration: none;
+    color: #000;
+}
+
+/*======== HEADER =========*/
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 70px;
+    background: plum;
+}
+
+h1 {}
+
+.nav {
+    display: flex;
+    gap: 30px;
+    margin-right: 20px;
+}
+.nav a {
+    position: relative;
+}
+
+.nav a::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #000;
+    transition: width 0.3s ease;
+}
+
+.nav a:hover::after {
+    width: 100%;
+}
+
+/*======== MAIN =========*/
+main {
+    width: 100%;
+    background: aquamarine;
+}
+
+/* 비디오박스 */
+.video-box {
+    width: 100%;
+    max-width: 100%;
+    /* 다른것도 교환 참고 (레티오) height: 200px; overflow: hidden; 높이 고정 나머지 숨기기 */
+}
+
+.video-box video {
+    width: 100%;
+    max-width: 100%;
+    object-fit: cover;
+}
+
+
+/* 프로필박스 */
+#card {
+    width: 300px;
+    background: #fff;
+    padding: 24px;
+    text-align: center;
+    margin: 0px auto;
+}
+
+#card img {
+    width: 80%;
+    position: relative;
+    left: 0;
+    top: 0;
+    cursor: pointer;
+}
+
+#card:hover img {
+    animation:
+        dog-x 2.3s ease-in-out infinite alternate,
+        dog-y 3.1s ease-in-out infinite alternate;
+}
+
+@keyframes dog-x {
+    0% { left: 0; }
+    17% { left: 120px; }
+    43% { left: -180px; }
+    68% { left: 240px; }
+    85% { left: -100px; }
+    100% { left: 60px; }
+}
+
+@keyframes dog-y {
+    0% { top: 0; }
+    23% { top: -150px; }
+    39% { top: 200px; }
+    72% { top: -80px; }
+    91% { top: 270px; }
+    100% { top: 40px; }
+}
+
+#card a {
+    display: block;
+    text-decoration: none;
+    width: 80%;
+    height: 50px;
+    background: #d2e7ff;
+    color: #000;
+    font-weight: bold;
+    line-height: 50px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: color 0.4s ease;
+}
+
+#card a::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8b00ff);
+    background-size: 200% 100%;
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.4s ease;
+    animation: rainbow 3s ease-in-out infinite alternate;
+}
+
+#card a:hover::before {
+    opacity: 1;
+}
+
+#card a:hover {
+    color: #fff;
+}
+
+@keyframes rainbow {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 100% 50%;
+    }
+}
+
+
+
+
+
+
+/* 포폴박스 */
+.portfolio-box {
+    width: 100%;
+}
+
+.portfolio-box .photo-list {
+    display: flex;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    justify-content: center;
+    align-items: center;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, .8);
+}
+
+.modal:target {
+    display: flex;
+}
+
+.modal-content {
+    position: relative;
+    padding: 40px;
+    background: #fff;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+
+
+
+
+
+
+/* 슬라이드박스 */
+.slide-box {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 1/1;
+    margin: 48px auto;
+    overflow: hidden;
+}
+
+.slide-box li {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    animation: fade 15s infinite;
+}
+
+.slide-box img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.slide-box li:nth-child(1) {
+    animation-delay: 0s;
+}
+.slide-box li:nth-child(2) {
+    animation-delay: 5s;
+}
+.slide-box li:nth-child(3) {
+    animation-delay: 10s;
+}
+
+@keyframes fade {
+    0% {
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    40% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+    }
+
+}
+
+/*======== FOOTER =========*/
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 50px;
+    background: springgreen;
+}
+
+footer ul {
+    display: flex;
+    gap: 30px;
+    margin-right: 20px;
+}
