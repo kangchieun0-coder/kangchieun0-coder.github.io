@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bespoke Cake Atelier - 실사 케이크 맞춤 제작</title>
+  <link rel="stylesheet" href="css/cake.css">
+</head>
+
+<body id="top">
+
+  <!-- 1. 상단 모던 헤더 (고정) -->
+  <header class="header-area">
+    <div class="header-container">
+      <a href="index.html" class="logo-link" title="메인 홈으로 이동">
+        <img src="img/rogo.png" alt="로고" class="logo-img">
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-item">홈 (Home)</a>
+        <a href="test.html" class="nav-item">유형 테스트</a>
+        <a href="cake.html" class="nav-item active">케이크 만들기</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 2. 실사 케이크 제작소 본문 (순수 HTML/CSS) -->
+  <main class="atelier-main">
+    <form class="cake-form" onsubmit="return false;">
+
+      <!-- [라디오 1] 크림 베이스 선택 (로즈 / 피스타치오 / 라벤더) -->
+      <input type="radio" name="cream_base" id="cream-rose" class="c-input" checked>
+      <input type="radio" name="cream_base" id="cream-pistachio" class="c-input">
+      <input type="radio" name="cream_base" id="cream-lavender" class="c-input">
+
+      <!-- [라디오 2] 레이스 데코레이션 선택 (없음 / 레이스 01 / 레이스 03) -->
+      <input type="radio" name="lace_deco" id="lace-none" class="c-input">
+      <input type="radio" name="lace_deco" id="lace-01" class="c-input" checked>
+      <input type="radio" name="lace_deco" id="lace-03" class="c-input">
+
+      <!-- [체크박스] 실사 과일 토핑 선택 (중복 가능: 딸기 / 체리 / 복숭아) -->
+      <input type="checkbox" id="fruit-strawberry" class="c-input" checked>
+      <input type="checkbox" id="fruit-cherry" class="c-input" checked>
+      <input type="checkbox" id="fruit-peach" class="c-input">
+
+      <!-- [체크박스] 케이크 완성 & 감성 편지 공유 모달 토글 (순수 CSS 제어) -->
+      <input type="checkbox" id="open-letter-modal" class="c-input">
+
+      <!-- [체크박스] 편지 발송 완료 상태 토글 (순수 CSS 제어) -->
+      <input type="checkbox" id="send-letter-success" class="c-input">
+
+      <!-- 전체 2열 레이아웃 -->
+      <div class="atelier-layout">
+
+        <!-- ================= 왼쪽: 실시간 실사 케이크 뷰어 ================= -->
+        <section class="viewport-col">
+          <div class="viewport-card">
+
+            <!-- 캔버스 프레임 (모든 실사 레이어가 정확히 겹쳐지는 공간) -->
+            <div class="cake-canvas">
+
+              <!-- 1) 실사 크림 베이스 레이어 (cream/) -->
+              <img src="img/cream/rose.png" alt="로즈 크림 케이크" class="layer-item base-rose">
+              <img src="img/cream/pistachio.png" alt="피스타치오 크림 케이크" class="layer-item base-pistachio">
+              <img src="img/cream/lavender.png" alt="라벤더 크림 케이크" class="layer-item base-lavender">
+
+              <!-- 2) 실사 레이스 데코 레이어 (lace/) -->
+              <img src="img/lace/lace01.png" alt="클래식 레이스 01" class="layer-item deco-lace01">
+              <img src="img/lace/lace03.png" alt="빈티지 레이스 03" class="layer-item deco-lace03">
+
+              <!-- 3) 실사 과일 토핑 레이어 (fruit/) -->
+              <img src="img/fruit/strawberry.png" alt="생딸기 토핑" class="layer-item fruit-layer fruit-strawberry">
+              <img src="img/fruit/cherry.png" alt="체리 토핑" class="layer-item fruit-layer fruit-cherry">
+              <img src="img/fruit/peach.png" alt="복숭아 토핑" class="layer-item fruit-layer fruit-peach">
+
+              <!-- 우측 상단 실사 인디케이터 태그 -->
+              <div class="live-badge">REAL PHOTO PREVIEW</div>
+
+              <!-- 하단 안내 캡션 -->
+              <div class="canvas-caption">
+                <span>BESPOKE HANDCRAFTED CAKE</span>
+              </div>
+            </div>
+
+            <!-- 현재 선택된 조합 정보 요약 카드 (CSS 연동) -->
+            <div class="recipe-summary">
+              <div class="summary-header">
+                <span class="recipe-sub">CUSTOM RECIPE</span>
+                <h3 class="recipe-title">나만의 비스포크 시그니처</h3>
+              </div>
+              <p class="recipe-note">
+                오른쪽에서 선택한 실사 크림, 레이스, 과일 토핑이 조화롭게 레이어링된 감성적인 핸드메이드 케이크입니다.
+              </p>
+              <div class="recipe-tags">
+                <span class="tag-live">#수제실사케이크</span>
+                <span class="tag-live">#100%동물성생크림</span>
+                <span class="tag-live">#신선한생과일</span>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ================= 오른쪽: 모던 재료 선택 셀렉터 ================= -->
+        <section class="control-col">
+          <div class="control-card">
+
+            <div class="panel-header">
+              <span class="brand-sub">BESPOKE ATELIER</span>
+              <h2>케이크 커스텀 아틀리에</h2>
+              <p>원하는 실사 크림과 레이스, 과일 토핑을 직접 선택하여 케이크를 완성하세요.</p>
+            </div>
+
+            <!-- [1단계] 크림 베이스 선택 (img/cream) -->
+            <div class="option-section">
+              <div class="section-title-wrap">
+                <span class="step-badge">STEP 1</span>
+                <h3>크림 베이스 선택 (Cream Base)</h3>
+              </div>
+              <div class="choice-grid">
+
+                <label for="cream-rose" class="choice-card card-cream-rose">
+                  <span class="choice-thumb">
+                    <img src="img/cream/rose.png" alt="로즈 크림 썸네일">
+                  </span>
+                  <span class="choice-meta">
+                    <strong>로즈 핑크 (Rose)</strong>
+                    <span>향긋하고 사랑스러운 장미빛 크림</span>
+                  </span>
+                  <span class="radio-indicator"></span>
+                </label>
+
+                <label for="cream-pistachio" class="choice-card card-cream-pistachio">
+                  <span class="choice-thumb">
+                    <img src="img/cream/pistachio.png" alt="피스타치오 크림 썸네일">
+                  </span>
+                  <span class="choice-meta">
+                    <strong>피스타치오 (Pistachio)</strong>
+                    <span>고소하고 싱그러운 연둣빛 크림</span>
+                  </span>
+                  <span class="radio-indicator"></span>
+                </label>
+
+                <label for="cream-lavender" class="choice-card card-cream-lavender">
+                  <span class="choice-thumb">
+                    <img src="img/cream/lavender.png" alt="라벤더 크림 썸네일">
+                  </span>
+                  <span class="choice-meta">
+                    <strong>라벤더 (Lavender)</strong>
+                    <span>신비롭고 우아한 퍼플빛 크림</span>
+                  </span>
+                  <span class="radio-indicator"></span>
+                </label>
+
+              </div>
+            </div>
+
+            <!-- [2단계] 레이스 장식 선택 (img/lace) -->
+            <div class="option-section">
+              <div class="section-title-wrap">
+                <span class="step-badge">STEP 2</span>
+                <h3>레이스 데코레이션 (Lace Detail)</h3>
+              </div>
+              <div class="choice-grid lace-grid">
+
+                <label for="lace-none" class="choice-card card-lace-none">
+                  <span class="choice-thumb placeholder-thumb">
+                    <span class="thumb-emoji">🚫</span>
+                  </span>
+                  <span class="choice-meta">
+                    <strong>레이스 없음</strong>
+                    <span>미니멀 & 심플 케이크</span>
+                  </span>
+                  <span class="radio-indicator"></span>
+                </label>
+
+                <label for="lace-01" class="choice-card card-lace-01">
+                  <span class="choice-thumb">
+                    <img src="img/lace/lace01.png" alt="레이스 01 썸네일">
+                  </span>
+                  <span class="choice-meta">
+                    <strong>클래식 레이스 01</strong>
+                    <span>섬세하고 로맨틱한 웨이브</span>
+                  </span>
+                  <span class="radio-indicator"></span>
+                </label>
+
+                <label for="lace-03" class="choice-card card-lace-03">
+                  <span class="choice-thumb">
+                    <img src="img/lace/lace03.png" alt="레이스 03 썸네일">
+                  </span>
+                  <span class="choice-meta">
+                    <strong>빈티지 레이스 03</strong>
+                    <span>우아하고 입체적인 패턴</span>
+                  </span>
+                  <span class="radio-indicator"></span>
+                </label>
+
+              </div>
+            </div>
+
+            <!-- [3단계] 신선한 생과일 토핑 (img/fruit, 다중 선택 가능) -->
+            <div class="option-section">
+              <div class="section-title-wrap">
+                <span class="step-badge">STEP 3</span>
+                <h3>생과일 토핑 (Fruit Toppings - 중복 가능)</h3>
+              </div>
+              <div class="fruit-list">
+
+                <label for="fruit-strawberry" class="fruit-item item-fruit-strawberry">
+                  <span class="fruit-left">
+                    <span class="fruit-thumb">
+                      <img src="img/fruit/strawberry.png" alt="딸기">
+                    </span>
+                    <span class="fruit-info">
+                      <strong>신선한 생딸기 (Strawberry)</strong>
+                      <span>상큼달콤한 제철 생딸기 가득</span>
+                    </span>
+                  </span>
+                  <span class="check-box-icon">✓</span>
+                </label>
+
+                <label for="fruit-cherry" class="fruit-item item-fruit-cherry">
+                  <span class="fruit-left">
+                    <span class="fruit-thumb">
+                      <img src="img/fruit/cherry.png" alt="체리">
+                    </span>
+                    <span class="fruit-info">
+                      <strong>루비 레드 체리 (Cherry)</strong>
+                      <span>반짝이는 진홍빛 탐스러운 체리</span>
+                    </span>
+                  </span>
+                  <span class="check-box-icon">✓</span>
+                </label>
+
+                <label for="fruit-peach" class="fruit-item item-fruit-peach">
+                  <span class="fruit-left">
+                    <span class="fruit-thumb">
+                      <img src="img/fruit/peach.png" alt="복숭아">
+                    </span>
+                    <span class="fruit-info">
+                      <strong>달콤한 복숭아 (Peach)</strong>
+                      <span>부드럽고 과즙 넘치는 과육</span>
+                    </span>
+                  </span>
+                  <span class="check-box-icon">✓</span>
+                </label>
+
+              </div>
+            </div>
+
+            <!-- 케이크 완성 & 감성 편지 작성 버튼 -->
+            <div class="complete-action-wrap">
+              <label for="open-letter-modal" class="btn-complete-cake">
+                <span class="btn-icon">💌</span>
+                <span class="btn-text">케이크 완성 & 작은 편지 쓰기</span>
+              </label>
+            </div>
+
+            <!-- 하단 이동 버튼 -->
+            <div class="bottom-actions">
+              <a href="test.html" class="btn-link test-btn">🍰 나의 케이크 유형 테스트하기</a>
+              <a href="index.html" class="btn-link home-btn">🏠 메인 화면으로 돌아가기</a>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ================= 케이크 완성 & 감성 편지 공유 모달 (순수 CSS 제어) ================= -->
+      <div class="letter-modal-backdrop">
+        <!-- 배경 클릭 시 모달 닫기 -->
+        <label for="open-letter-modal" class="modal-overlay-bg"></label>
+
+        <div class="letter-modal-box">
+          <!-- 닫기 X 버튼 (모달 및 전송상태 닫기) -->
+          <label for="open-letter-modal" class="modal-close-btn" title="닫기">&times;</label>
+
+          <!-- 1) 편지 작성 뷰 (Send 전) -->
+          <div class="letter-compose-view">
+            <div class="modal-header">
+              <span class="modal-badge">BESPOKE SPECIAL GIFT</span>
+              <h2 class="modal-title">나만의 케이크 & 마음을 전하는 작은 편지</h2>
+              <p class="modal-desc">정성스레 완성한 케이크와 함께 소중한 사람에게 전할 따스한 메시지를 적어보세요.</p>
+            </div>
+
+            <!-- 감성 편지지 카드 -->
+            <div class="letter-paper">
+              <div class="letter-stamp">
+                <div class="stamp-inner">
+                  <span>CAKE</span>
+                  <strong>POST</strong>
+                </div>
+              </div>
+
+              <div class="letter-fields">
+                <div class="field-row to-row">
+                  <span class="field-tag">To.</span>
+                  <input type="text" class="field-input to-input" placeholder="받는 사람의 이름을 적어주세요" maxlength="20">
+                </div>
+
+                <div class="field-row msg-row">
+                  <textarea class="field-textarea"
+                    placeholder="당신만을 위해 달콤한 정성을 담아 만든 특별한 케이크예요. 오늘 하루도 달콤하고 행복 가득한 일만 가득하기를 바라요! 🎂"
+                    rows="4"></textarea>
+                </div>
+
+                <div class="field-row from-row">
+                  <span class="field-tag">From.</span>
+                  <input type="text" class="field-input from-input" placeholder="보내는 사람" maxlength="20">
+                </div>
+              </div>
+            </div>
+
+            <!-- 메인 전송(보내기) 버튼 -->
+            <div class="send-action-wrap">
+              <label for="send-letter-success" class="btn-send-letter">
+                <span class="send-icon">💌</span>
+                <span class="send-text">이 마음 그대로 케이크 & 편지 보내기</span>
+              </label>
+            </div>
+
+            <!-- 모달 하단 돌아가기 버튼 -->
+            <div class="modal-footer">
+              <label for="open-letter-modal" class="btn-return-cake">↺ 케이크 수정하러 돌아가기</label>
+            </div>
+          </div>
+
+          <!-- 2) 편지 발송 완료 & 완성 선물 패키지 뷰 (Send 후 노출) -->
+          <div class="letter-sent-view">
+            <div class="sent-header">
+              <div class="sent-icon-wrap">
+                <span class="sent-fly-icon">🕊️</span>
+                <span class="sent-heart-icon">💖</span>
+              </div>
+              <span class="sent-badge">SPECIAL GIFT READY</span>
+              <h2 class="sent-title">케이크 & 편지 선물이 완성되었습니다!</h2>
+              <p class="sent-desc">
+                정성껏 빚은 케이크와 소중한 편지가 하나의 선물 패키지로 포장되었어요.<br>
+                이제 소중한 분께 <strong>실제 이메일, 문자, 또는 공유 링크</strong>로 전달하세요! 🎂✨
+              </p>
+            </div>
+
+            <!-- 내가 만든 케이크 + 편지 합체 패키지 카드 -->
+            <div class="gift-package-card">
+              <div class="gift-card-header">
+                <span class="gift-ribbon">BESPOKE GIFT BOX 🎀</span>
+                <span class="gift-serial">No. CAKE-2026</span>
+              </div>
+
+              <div class="gift-composite-preview">
+                <!-- 완성된 내 케이크 미니어처 뷰 (내가 선택한 재료들이 그대로 반영됨) -->
+                <div class="gift-cake-thumb">
+                  <div class="mini-cake-canvas">
+                    <!-- 크림 베이스 -->
+                    <img src="img/cream/rose.png" alt="로즈 크림" class="mini-layer base-rose">
+                    <img src="img/cream/pistachio.png" alt="피스타치오 크림" class="mini-layer base-pistachio">
+                    <img src="img/cream/lavender.png" alt="라벤더 크림" class="mini-layer base-lavender">
+
+                    <!-- 레이스 장식 -->
+                    <img src="img/lace/lace01.png" alt="레이스 01" class="mini-layer deco-lace01">
+                    <img src="img/lace/lace03.png" alt="레이스 03" class="mini-layer deco-lace03">
+
+                    <!-- 과일 토핑 -->
+                    <img src="img/fruit/strawberry.png" alt="딸기" class="mini-layer fruit-strawberry">
+                    <img src="img/fruit/cherry.png" alt="체리" class="mini-layer fruit-cherry">
+                    <img src="img/fruit/peach.png" alt="복숭아" class="mini-layer fruit-peach">
+                  </div>
+                  <span class="thumb-caption">✨ 완성된 맞춤 실사 케이크</span>
+                </div>
+
+                <!-- 편지 메시지 카드 -->
+                <div class="gift-letter-preview">
+                  <div class="letter-quote-mark">“</div>
+                  <p class="preview-msg-text">
+                    당신만을 위해 달콤한 정성을 담아 만든 특별한 케이크예요. 오늘 하루도 달콤하고 행복 가득한 일만 가득하기를 바라요! 🎂
+                  </p>
+                  <div class="preview-signatures">
+                    <span class="p-to">To. 소중한 사람에게</span>
+                    <span class="p-from">From. 마음을 담아</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 진짜 보내기 액션 섹션 (실제 전송 채널) -->
+            <div class="real-send-section">
+              <span class="real-send-title">💌 진짜로 전송할 채널을 선택하세요</span>
+              
+              <div class="real-channel-grid">
+                <!-- 1. 실제 이메일 전송 (mailto) -->
+                <a href="mailto:?subject=%5B%EC%BC%80%EC%9D%B4%ED%81%AC%20%EC%84%A0%EB%AC%BC%5D%20%EB%8B%B9%EC%8B%A0%EC%9D%84%20%EC%9C%84%ED%95%9C%20%ED%8A%B9%EB%B3%84%ED%95%9C%20%EC%BC%80%EC%9D%B4%ED%81%AC%EC%99%80%20%ED%8E%B8%EC%A7%80%EA%B0%80%20%EB%8F%84%EC%B0%A9%ED%96%88%EC%96%B4%EC%9A%94!%20%F0%9F%8E%82&body=%EC%86%8C%EC%A4%91%ED%95%9C%20%EB%8B%B9%EC%8B%A0%EC%9D%84%20%EC%9C%84%ED%95%B4%20%EC%A7%81%EC%A0%91%20%EB%A7%8C%EB%93%A0%20%EC%BC%80%EC%9D%B4%ED%81%AC%EC%99%80%20%EB%A7%88%EC%9D%8C%EC%9D%84%20%EB%8B%B4%EC%9D%80%20%ED%8E%B8%EC%A7%80%EB%A5%BC%20%EB%B3%B4%EB%83%85%EB%8B%88%EB%8B%A4.%0A%0A%EC%98%A4%EB%8A%98%20%ED%95%98%EB%A3%A8%EB%8F%84%20%EB%8B%AC%EC%BD%A4%ED%95%98%EA%B3%A0%20%ED%96%89%EB%B3%B5%ED%95%9C%20%EC%8B%9C%EA%B0%84%20%EB%B3%B4%EB%82%B4%EC%84%B8%EC%9A%94!%20%F0%9F%8E%82%E2%9C%A8" class="channel-btn mail-channel" title="메일 앱으로 실제 전송">
+                  <span class="ch-icon">📧</span>
+                  <div class="ch-text">
+                    <strong>이메일로 진짜 보내기</strong>
+                    <span>메일 앱이 열려 바로 전송</span>
+                  </div>
+                </a>
+
+                <!-- 2. 실제 모바일 문자 전송 (sms) -->
+                <a href="sms:?body=%5B%EC%BC%80%EC%9D%B4%ED%81%AC%20%EC%84%A0%EB%AC%BC%5D%20%EB%8B%B9%EC%8B%A0%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EB%8B%AC%EC%BD%A4%ED%95%9C%20%EC%BC%80%EC%9D%B4%ED%81%AC%EC%99%80%20%ED%8E%B8%EC%A7%80%EA%B0%80%20%EB%8F%84%EC%B0%A9%ED%96%88%EC%96%B4%EC%9A%94!%20%F0%9F%8E%82" class="channel-btn sms-channel" title="스마트폰 문자로 실제 전송">
+                  <span class="ch-icon">💬</span>
+                  <div class="ch-text">
+                    <strong>문자(SMS)로 보내기</strong>
+                    <span>스마트폰 메시지 앱으로 전송</span>
+                  </div>
+                </a>
+              </div>
+
+              <!-- 3. 실제 링크 복사 인풋 박스 -->
+              <div class="link-copy-box">
+                <span class="copy-label">🔗 실제 선물 공유 링크 주소</span>
+                <div class="copy-input-row">
+                  <input type="text" class="real-link-input" readonly value="https://cake-room.shop/cake.html?gift=2026" onclick="this.select();" title="클릭하여 전체 선택 후 복사">
+                  <span class="copy-tag">URL</span>
+                </div>
+                <span class="copy-hint">💡 주소창을 클릭하면 전체 링크가 자동 선택됩니다. (Ctrl+C로 복사하여 카카오톡이나 DM에 붙여넣기!)</span>
+              </div>
+            </div>
+
+            <div class="sent-footer-btns">
+              <!-- 다시 편지 쓰기 (전송 상태 해제) -->
+              <label for="send-letter-success" class="btn-resend">✎ 편지 다시 수정하기</label>
+              <!-- 모달 닫기 (새 케이크 만들기) -->
+              <label for="open-letter-modal" class="btn-close-complete">✓ 케이크 만들기 계속하기</label>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </form>
+  </main>
+
+</body>
+
+</html>

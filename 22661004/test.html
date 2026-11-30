@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>나의 케이크 유형 테스트 (Cake Type Test)</title>
+  <link rel="stylesheet" href="css/test.css">
+</head>
+<body id="top">
+
+  <!-- 상단 헤더 박스 (로고 & 메인 이동, 상단 고정) -->
+  <header class="header-area">
+    <div class="header-container">
+      <a href="index.html" class="logo-link" title="메인 홈으로 이동">
+        <img src="img/rogo.png" alt="로고" class="logo-img">
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-item">홈 (Home)</a>
+        <a href="test.html" class="nav-item active">유형 테스트</a>
+        <a href="cake.html" class="nav-item">케이크 만들기</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 메인 테스트 래퍼 -->
+  <main class="test-container">
+
+    <!-- 단계 제어용 라디오 버튼들 (순수 HTML/CSS 제어, JS 완전 배제) -->
+    <!-- 시작 화면 -->
+    <input type="radio" name="test_step" id="step_start" class="step-radio" checked>
+    <!-- 질문 1 ~ 8 -->
+    <input type="radio" name="test_step" id="step_q1" class="step-radio">
+    <input type="radio" name="test_step" id="step_q2" class="step-radio">
+    <input type="radio" name="test_step" id="step_q3" class="step-radio">
+    <input type="radio" name="test_step" id="step_q4" class="step-radio">
+    <input type="radio" name="test_step" id="step_q5" class="step-radio">
+    <input type="radio" name="test_step" id="step_q6" class="step-radio">
+    <input type="radio" name="test_step" id="step_q7" class="step-radio">
+    <input type="radio" name="test_step" id="step_q8" class="step-radio">
+    <!-- 결과 4가지 유형 분기 -->
+    <input type="radio" name="test_step" id="step_res1" class="step-radio">
+    <input type="radio" name="test_step" id="step_res2" class="step-radio">
+    <input type="radio" name="test_step" id="step_res3" class="step-radio">
+    <input type="radio" name="test_step" id="step_res4" class="step-radio">
+
+    <!-- ==================== 0. 시작 화면 ==================== -->
+    <section class="screen card start-screen" id="card_start">
+      <div class="card-inner" style="width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto;">
+        <div class="badge">MY CAKE PERSONALITY</div>
+        <div class="icon-hero">🍰</div>
+        <h1 class="main-title">나의 케이크 유형 테스트</h1>
+        <p class="subtitle">
+          달콤한 8가지 질문으로 알아보는<br>
+          <strong>나와 꼭 닮은 케이크는 무엇일까요?</strong>
+        </p>
+        <div class="info-list">
+          <span>✨ 문항 수 : 총 8문항</span>
+          <span>⏱ 소요 시간 : 약 1분</span>
+        </div>
+        <label for="step_q1" class="start-btn">테스트 시작하기 (START) &rarr;</label>
+      </div>
+    </section>
+
+    <!-- ==================== 1. 질문 1 ==================== -->
+    <section class="screen card q-screen" id="card_q1">
+      <div class="card-inner">
+        <div class="progress-wrap">
+          <div class="progress-text">Question 1 / 8</div>
+          <div class="progress-bar"><div class="fill" style="width: 12.5%;"></div></div>
+        </div>
+        <h2 class="q-title">Q1. 주말 아침, 눈을 떴을 때 가장 먼저 드는 생각은?</h2>
+        <div class="options">
+          <label for="step_q2" class="opt-btn">
+            <span class="opt-key">A</span>
+            <span class="opt-text">달콤한 디저트와 함께 침대에서 여유롭게 뒹굴거리고 싶다</span>
+          </label>
+          <label for="step_q2" class="opt-btn">
+            <span class="opt-key">B</span>
+            <span class="opt-text">오늘 하루 알차게 보낼 일정을 머릿속으로 정리해본다</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 질문 2 ==================== -->
+    <section class="screen card q-screen" id="card_q2">
+      <div class="card-inner">
+        <div class="progress-wrap">
+          <div class="progress-text">Question 2 / 8</div>
+          <div class="progress-bar"><div class="fill" style="width: 25%;"></div></div>
+        </div>
+        <h2 class="q-title">Q2. 친구와 유명 디저트 카페에 갔을 때 케이크를 고르는 기준은?</h2>
+        <div class="options">
+          <label for="step_q3" class="opt-btn">
+            <span class="opt-key">A</span>
+            <span class="opt-text">무조건 비주얼! 사진이 예쁘게 나오는 감성 케이크</span>
+          </label>
+          <label for="step_q3" class="opt-btn">
+            <span class="opt-key">B</span>
+            <span class="opt-text">실패 없는 선택! 후기와 리뷰가 검증된 베스트 케이크</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 질문 3 ==================== -->
+    <section class="screen card q-screen" id="card_q3">
+      <div class="card-inner">
+        <div class="progress-wrap">
+          <div class="progress-text">Question 3 / 8</div>
+          <div class="progress-bar"><div class="fill" style="width: 37.5%;"></div></div>
+        </div>
+        <h2 class="q-title">Q3. 친구가 속상한 일로 우울해할 때 나의 반응은?</h2>
+        <div class="options">
+          <label for="step_q4" class="opt-btn">
+            <span class="opt-key">A</span>
+            <span class="opt-text">"진짜 속상했겠다..." 달달한 조각 케이크를 사주며 무한 공감</span>
+          </label>
+          <label for="step_q4" class="opt-btn">
+            <span class="opt-key">B</span>
+            <span class="opt-text">"무슨 일이야?" 차분하게 이유를 듣고 실질적인 해결책 고민</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 질문 4 ==================== -->
+    <section class="screen card q-screen" id="card_q4">
+      <div class="card-inner">
+        <div class="progress-wrap">
+          <div class="progress-text">Question 4 / 8</div>
+          <div class="progress-bar"><div class="fill" style="width: 50%;"></div></div>
+        </div>
+        <h2 class="q-title">Q4. 길을 걷다 우연히 새로운 수제 케이크 샵을 발견했다면?</h2>
+        <div class="options">
+          <label for="step_q5" class="opt-btn">
+            <span class="opt-key">A</span>
+            <span class="opt-text">호기심 폭발! 고민 없이 바로 문 열고 들어가 구경한다</span>
+          </label>
+          <label for="step_q5" class="opt-btn">
+            <span class="opt-key">B</span>
+            <span class="opt-text">스마트폰으로 먼저 지도 평점과 리뷰를 검색해본다</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. 질문 5 ==================== -->
+    <section class="screen card q-screen" id="card_q5">
+      <div class="card-inner">
+        <div class="progress-wrap">
+          <div class="progress-text">Question 5 / 8</div>
+          <div class="progress-bar"><div class="fill" style="width: 62.5%;"></div></div>
+        </div>
+        <h2 class="q-title">Q5. 친구들과 홈 파티를 준비할 때 내가 맡고 싶은 역할은?</h2>
+        <div class="options">
+          <label for="step_q6" class="opt-btn">
+            <span class="opt-key">A</span>
+            <span class="opt-text">케이크 데코레이션, 음악 선곡 등 파티 분위기 메이커</span>
+          </label>
+          <label for="step_q6" class="opt-btn">
+            <span class="opt-key">B</span>
+            <span class="opt-text">장보기 목록 정리, 예산 분배 등 효율적인 계획 총괄</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. 질문 6 ==================== -->
+    <section class="screen card q-screen" id="card_q6">
+      <div class="card-inner">
+        <div class="progress-wrap">
+          <div class="progress-text">Question 6 / 8</div>
+          <div class="progress-bar"><div class="fill" style="width: 75%;"></div></div>
+        </div>
+        <h2 class="q-title">Q6. 지친 하루 끝에 나를 위로해주는 가장 이상적인 시간은?</h2>
+        <div class="options">
+          <label for="step_q7" class="opt-btn">
+            <span class="opt-key">A</span>
+            <span class="opt-text">좋아하는 사람들과 모여 신나게 수다 떨며 디저트 파티</span>
+          </label>
+          <label for="step_q7" class="opt-btn">
+            <span class="opt-key">B</span>
+            <span class="opt-text">조용한 방에서 차분한 음악과 함께 즐기는 나만의 한 조각</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. 질문 7 ==================== -->
+    <section class="screen card q-screen" id="card_q7">
+      <div class="card-inner">
+        <div class="progress-wrap">
+          <div class="progress-text">Question 7 / 8</div>
+          <div class="progress-bar"><div class="fill" style="width: 87.5%;"></div></div>
+        </div>
+        <h2 class="q-title">Q7. 케이크 위에 올려진 맛있는 딸기나 초콜릿 장식은?</h2>
+        <div class="options">
+          <label for="step_q8" class="opt-btn">
+            <span class="opt-key">A</span>
+            <span class="opt-text">가장 맛있는 건 아껴뒀다가 마지막 피날레로 먹는다</span>
+          </label>
+          <label for="step_q8" class="opt-btn">
+            <span class="opt-key">B</span>
+            <span class="opt-text">기다릴 수 없어! 케이크를 먹기 전 첫 입으로 바로 직행</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. 질문 8 (결과 결정) ==================== -->
+    <section class="screen card q-screen" id="card_q8">
+      <div class="card-inner">
+        <div class="progress-wrap">
+          <div class="progress-text">Question 8 / 8 (마지막 질문)</div>
+          <div class="progress-bar"><div class="fill" style="width: 100%;"></div></div>
+        </div>
+        <h2 class="q-title">Q8. 지금 마음속에서 가장 강하게 끌리는 케이크 취향은?</h2>
+        <div class="options">
+          <label for="step_res1" class="opt-btn">
+            <span class="opt-key">1</span>
+            <span class="opt-text">부드럽고 달콤한 클래식 <strong>딸기 생크림 케이크 🍓</strong></span>
+          </label>
+          <label for="step_res2" class="opt-btn">
+            <span class="opt-key">2</span>
+            <span class="opt-text">진하고 깊은 풍미의 꾸덕한 <strong>초코 가나슈 퍼지 케이크 🍫</strong></span>
+          </label>
+          <label for="step_res3" class="opt-btn">
+            <span class="opt-key">3</span>
+            <span class="opt-text">상큼하고 산뜻하게 톡 쏘는 <strong>레몬 머랭 타르트 🍋</strong></span>
+          </label>
+          <label for="step_res4" class="opt-btn">
+            <span class="opt-key">4</span>
+            <span class="opt-text">은은하고 차분하며 고급스러운 <strong>얼그레이 쉬폰 케이크 ☕</strong></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 결과 1: 딸기 생크림 케이크 ==================== -->
+    <section class="screen card result-screen" id="card_res1">
+      <div class="card-inner">
+        <div class="result-badge">RESULT TYPE</div>
+        <div class="result-icon">🍓</div>
+        <h2 class="result-name">사랑스러운 다정함<br><strong>딸기 생크림 케이크</strong></h2>
+        <p class="result-desc">
+          누구에게나 호감을 주는 따스한 햇살 같은 당신! 부드러운 생크림처럼 주변 사람들의 마음을 포근하게 감싸주며, 함께 있을 때 언제나 기분 좋은 달콤함을 선물하는 인기 만점 타입입니다.
+        </p>
+        <div class="tags">
+          <span class="tag">#따스한공감왕</span>
+          <span class="tag">#다정다감</span>
+          <span class="tag">#국민첫사랑케이크</span>
+        </div>
+        <div class="match-box">
+          <div class="match-item best">
+            <span class="label">환상의 케미</span>
+            <span class="val">🍫 꾸덕 초코 퍼지</span>
+          </div>
+          <div class="match-item sub">
+            <span class="label">반전의 매력</span>
+            <span class="val">🍋 상큼 레몬 타르트</span>
+          </div>
+        </div>
+        <div class="result-btns">
+          <label for="step_start" class="btn retry-btn">↺ 다시 테스트하기</label>
+          <a href="index.html" class="btn home-btn">🏠 메인 홈으로 가기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 결과 2: 초코 퍼지 케이크 ==================== -->
+    <section class="screen card result-screen" id="card_res2">
+      <div class="card-inner">
+        <div class="result-badge">RESULT TYPE</div>
+        <div class="result-icon">🍫</div>
+        <h2 class="result-name">깊고 확고한 신뢰감<br><strong>다크 초코 퍼지 케이크</strong></h2>
+        <p class="result-desc">
+          진한 다크 초콜릿처럼 깊고 묵직한 내면을 가진 당신! 겉은 차분해 보이지만 알면 알수록 진한 진심과 책임감을 품고 있으며, 어려운 일도 든든하게 해결해내는 듬직한 리더 타입입니다.
+        </p>
+        <div class="tags">
+          <span class="tag">#확실한해결사</span>
+          <span class="tag">#묵직한신뢰</span>
+          <span class="tag">#겉바속촉매력</span>
+        </div>
+        <div class="match-box">
+          <div class="match-item best">
+            <span class="label">환상의 케미</span>
+            <span class="val">🍓 달콤 딸기 생크림</span>
+          </div>
+          <div class="match-item sub">
+            <span class="label">반전의 매력</span>
+            <span class="val">☕ 은은 얼그레이 쉬폰</span>
+          </div>
+        </div>
+        <div class="result-btns">
+          <label for="step_start" class="btn retry-btn">↺ 다시 테스트하기</label>
+          <a href="index.html" class="btn home-btn">🏠 메인 홈으로 가기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 결과 3: 레몬 머랭 케이크 ==================== -->
+    <section class="screen card result-screen" id="card_res3">
+      <div class="card-inner">
+        <div class="result-badge">RESULT TYPE</div>
+        <div class="result-icon">🍋</div>
+        <h2 class="result-name">톡톡 튀는 비타민<br><strong>레몬 머랭 케이크</strong></h2>
+        <p class="result-desc">
+          상큼한 레몬처럼 주변에 통통 튀는 활력을 불어넣는 당신! 넘치는 센스와 번뜩이는 아이디어로 분위기를 주도하며, 지루할 틈 없는 유쾌한 매력으로 모든 모임의 주인공이 되는 타입입니다.
+        </p>
+        <div class="tags">
+          <span class="tag">#분위기메이커</span>
+          <span class="tag">#인간비타민</span>
+          <span class="tag">#톡톡튀는센스</span>
+        </div>
+        <div class="match-box">
+          <div class="match-item best">
+            <span class="label">환상의 케미</span>
+            <span class="val">☕ 은은 얼그레이 쉬폰</span>
+          </div>
+          <div class="match-item sub">
+            <span class="label">반전의 매력</span>
+            <span class="val">🍓 달콤 딸기 생크림</span>
+          </div>
+        </div>
+        <div class="result-btns">
+          <label for="step_start" class="btn retry-btn">↺ 다시 테스트하기</label>
+          <a href="index.html" class="btn home-btn">🏠 메인 홈으로 가기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 결과 4: 얼그레이 쉬폰 케이크 ==================== -->
+    <section class="screen card result-screen" id="card_res4">
+      <div class="card-inner">
+        <div class="result-badge">RESULT TYPE</div>
+        <div class="result-icon">☕</div>
+        <h2 class="result-name">우아하고 차분한<br><strong>얼그레이 쉬폰 케이크</strong></h2>
+        <p class="result-desc">
+          은은한 홍차 향기처럼 잔잔하고 세련된 분위기를 지닌 당신! 배려심 깊고 성숙한 태도로 조화로운 관계를 만들어가며, 혼자만의 사색과 여유를 즐길 줄 아는 감성적인 평화주의자 타입입니다.
+        </p>
+        <div class="tags">
+          <span class="tag">#지적인평화주의자</span>
+          <span class="tag">#감성힐링러</span>
+          <span class="tag">#은은한매력</span>
+        </div>
+        <div class="match-box">
+          <div class="match-item best">
+            <span class="label">환상의 케미</span>
+            <span class="val">🍋 상큼 레몬 타르트</span>
+          </div>
+          <div class="match-item sub">
+            <span class="label">반전의 매력</span>
+            <span class="val">🍫 꾸덕 초코 퍼지</span>
+          </div>
+        </div>
+        <div class="result-btns">
+          <label for="step_start" class="btn retry-btn">↺ 다시 테스트하기</label>
+          <a href="index.html" class="btn home-btn">🏠 메인 홈으로 가기</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>

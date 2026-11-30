@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cake Room</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body id="top">
+
+  <header class="header-area">
+    <div class="header-container">
+      <a href="index.html" class="logo-link" title="Cake Room 홈으로 이동">
+        <img src="img/rogo.png" alt="Cake Room" class="logo-img">
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-item active">홈 (Home)</a>
+        <a href="test.html" class="nav-item">유형 테스트</a>
+        <a href="cake.html" class="nav-item">케이크 만들기</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="cake-slider-section">
+      <div class="slider-container">
+
+        <!-- 자동·수동 상태 제어 -->
+        <input type="radio" name="slide" id="auto-slide"
+               class="slide-radio" aria-label="자동재생" checked>
+
+        <input type="radio" name="slide" id="slide1"
+               class="slide-radio" aria-label="1번 사진 선택">
+
+        <input type="radio" name="slide" id="slide2"
+               class="slide-radio" aria-label="2번 사진 선택">
+
+        <input type="radio" name="slide" id="slide3"
+               class="slide-radio" aria-label="3번 사진 선택">
+
+        <input type="radio" name="slide" id="slide4"
+               class="slide-radio" aria-label="4번 사진 선택">
+
+        <div class="slider-track">
+          <div class="slide">
+            <img src="img/cake01.png" alt="케이크 1">
+          </div>
+
+          <div class="slide">
+            <img src="img/cake02.png" alt="케이크 2">
+          </div>
+
+          <div class="slide">
+            <img src="img/cake03.png" alt="케이크 3">
+          </div>
+
+          <div class="slide">
+            <img src="img/cake04.png" alt="케이크 4">
+          </div>
+
+          <!-- 무한 반복을 자연스럽게 연결하는 첫 사진 복제본 -->
+          <div class="slide" aria-hidden="true">
+            <img src="img/cake01.png" alt="">
+          </div>
+        </div>
+
+        <div class="slider-indicators">
+          <label for="slide1" class="indicator dot1"
+                 aria-label="1번 사진"></label>
+
+          <label for="slide2" class="indicator dot2"
+                 aria-label="2번 사진"></label>
+
+          <label for="slide3" class="indicator dot3"
+                 aria-label="3번 사진"></label>
+
+          <label for="slide4" class="indicator dot4"
+                 aria-label="4번 사진"></label>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
