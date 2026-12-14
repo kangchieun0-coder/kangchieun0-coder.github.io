@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>케이크 유형 테스트 | Cake Room</title>
+  <meta name="description" content="편지지에 적힌 여덟 개의 질문에 답하면 나와 닮은 케이크 카드를 받는 Cake Room 케이크 유형 테스트입니다.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&family=Oleo+Script&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="page-test">
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html">
+        <img src="img/logo.png" alt="Cake Room 홈" class="logo-img">
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="index.html" class="nav-item">홈 (Home)</a>
+        <a href="test.html" class="nav-item is-active" aria-current="page">유형 테스트</a>
+        <a href="cake.html" class="nav-item">케이크 만들기</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!--
+      화면 전환 방법 (자바스크립트 없음)
+      - 답을 고르면 그 질문의 라디오가 체크되고, CSS의 ~ 선택자로 다음 편지지를 보여 줍니다.
+      - 결과는 3번(공감/해결/기분전환)과 6번(함께/혼자 쉼/산책) 답의 조합(3 x 3)으로 9가지 케이크 중 하나가 나옵니다.
+      - 각 질문의 "이전 질문"은 앞 질문의 기본값(답 없음) 라디오를 다시 체크해서 앞 장으로 돌아갑니다.
+      - "다시 하기"는 form의 reset 버튼으로 모든 선택을 처음 상태로 되돌립니다.
+    -->
+    <form class="letter-test">
+      <input type="checkbox" id="begin" class="test-input">
+    <input type="radio" name="q1" id="q1a" class="test-input">
+    <input type="radio" name="q1" id="q1b" class="test-input">
+    <input type="radio" name="q1" id="q1n" class="test-input" checked>
+    <input type="radio" name="q2" id="q2a" class="test-input">
+    <input type="radio" name="q2" id="q2b" class="test-input">
+    <input type="radio" name="q2" id="q2n" class="test-input" checked>
+    <input type="radio" name="q3" id="q3a" class="test-input">
+    <input type="radio" name="q3" id="q3b" class="test-input">
+    <input type="radio" name="q3" id="q3c" class="test-input">
+    <input type="radio" name="q3" id="q3n" class="test-input" checked>
+    <input type="radio" name="q4" id="q4a" class="test-input">
+    <input type="radio" name="q4" id="q4b" class="test-input">
+    <input type="radio" name="q4" id="q4n" class="test-input" checked>
+    <input type="radio" name="q5" id="q5a" class="test-input">
+    <input type="radio" name="q5" id="q5b" class="test-input">
+    <input type="radio" name="q5" id="q5n" class="test-input" checked>
+    <input type="radio" name="q6" id="q6a" class="test-input">
+    <input type="radio" name="q6" id="q6b" class="test-input">
+    <input type="radio" name="q6" id="q6c" class="test-input">
+    <input type="radio" name="q6" id="q6n" class="test-input" checked>
+    <input type="radio" name="q7" id="q7a" class="test-input">
+    <input type="radio" name="q7" id="q7b" class="test-input">
+    <input type="radio" name="q7" id="q7n" class="test-input" checked>
+    <input type="radio" name="q8" id="q8a" class="test-input">
+    <input type="radio" name="q8" id="q8b" class="test-input">
+
+    <!-- 시작: 초대장 -->
+    <section class="paper-card step s-start">
+      <p class="letter-dear">Dear. my sweet friend</p>
+      <h1 class="letter-title">나와 닮은 케이크를 찾아서</h1>
+      <p class="letter-body">여덟 개의 질문에 마음 가는 대로 답해 주세요.<br>마지막 장에는 당신과 닮은 케이크 카드가 기다려요.</p>
+      <label for="begin" class="btn btn-rose">초대장 펼치기</label>
+    </section>
+
+    <!-- 질문 1 -->
+    <section class="paper-card step s-q1">
+      <p class="paper-count">첫 번째 질문 <span>1 / 8</span></p>
+      <h2 class="letter-q">주말 아침, 눈을 떴을 때 가장 먼저 드는 생각은?</h2>
+      <div class="answers">
+        <label for="q1a" class="answer"><span class="answer-mark">1.</span>달콤한 디저트와 함께 침대에서 여유롭게 뒹굴고 싶다</label>
+        <label for="q1b" class="answer"><span class="answer-mark">2.</span>오늘 하루 알차게 보낼 일정을 머릿속으로 정리해 본다</label>
+      </div>
+      <label for="begin" class="back-link">처음으로</label>
+    </section>
+    <!-- 질문 2 -->
+    <section class="paper-card step s-q2">
+      <p class="paper-count">두 번째 질문 <span>2 / 8</span></p>
+      <h2 class="letter-q">친구와 유명 디저트 카페에 갔을 때 케이크를 고르는 기준은?</h2>
+      <div class="answers">
+        <label for="q2a" class="answer"><span class="answer-mark">1.</span>무조건 비주얼! 사진이 예쁘게 나오는 케이크</label>
+        <label for="q2b" class="answer"><span class="answer-mark">2.</span>실패 없는 선택! 후기가 검증된 베스트 케이크</label>
+      </div>
+      <label for="q1n" class="back-link">이전 질문</label>
+    </section>
+    <!-- 질문 3 -->
+    <section class="paper-card step s-q3">
+      <p class="paper-count">세 번째 질문 <span>3 / 8</span></p>
+      <h2 class="letter-q">친구가 속상한 일로 우울해할 때 나의 반응은?</h2>
+      <div class="answers">
+        <label for="q3a" class="answer"><span class="answer-mark">1.</span>"진짜 속상했겠다..." 달달한 조각 케이크를 사 주며 공감한다</label>
+        <label for="q3b" class="answer"><span class="answer-mark">2.</span>"무슨 일이야?" 차분하게 이유를 듣고 해결책을 고민한다</label>
+        <label for="q3c" class="answer"><span class="answer-mark">3.</span>"일단 나가자!" 맛있는 걸 먹으러 데리고 나가 기분을 바꿔 준다</label>
+      </div>
+      <label for="q2n" class="back-link">이전 질문</label>
+    </section>
+    <!-- 질문 4 -->
+    <section class="paper-card step s-q4">
+      <p class="paper-count">네 번째 질문 <span>4 / 8</span></p>
+      <h2 class="letter-q">길을 걷다 새로운 수제 케이크 가게를 발견했다면?</h2>
+      <div class="answers">
+        <label for="q4a" class="answer"><span class="answer-mark">1.</span>호기심 폭발! 바로 문을 열고 들어가 구경한다</label>
+        <label for="q4b" class="answer"><span class="answer-mark">2.</span>지도 앱에서 평점과 리뷰를 먼저 찾아본다</label>
+      </div>
+      <label for="q3n" class="back-link">이전 질문</label>
+    </section>
+    <!-- 질문 5 -->
+    <section class="paper-card step s-q5">
+      <p class="paper-count">다섯 번째 질문 <span>5 / 8</span></p>
+      <h2 class="letter-q">친구들과 홈 파티를 준비할 때 맡고 싶은 역할은?</h2>
+      <div class="answers">
+        <label for="q5a" class="answer"><span class="answer-mark">1.</span>케이크 장식과 음악 선곡, 분위기 담당</label>
+        <label for="q5b" class="answer"><span class="answer-mark">2.</span>장보기 목록과 예산 정리, 계획 담당</label>
+      </div>
+      <label for="q4n" class="back-link">이전 질문</label>
+    </section>
+    <!-- 질문 6 -->
+    <section class="paper-card step s-q6">
+      <p class="paper-count">여섯 번째 질문 <span>6 / 8</span></p>
+      <h2 class="letter-q">지친 하루 끝에 나를 위로해 주는 시간은?</h2>
+      <div class="answers">
+        <label for="q6a" class="answer"><span class="answer-mark">1.</span>좋아하는 사람들과 모여 수다 떨며 디저트 파티</label>
+        <label for="q6b" class="answer"><span class="answer-mark">2.</span>조용한 방에서 음악과 함께 즐기는 나만의 한 조각</label>
+        <label for="q6c" class="answer"><span class="answer-mark">3.</span>혼자 동네를 걷다가 처음 보는 카페에 들어가 보기</label>
+      </div>
+      <label for="q5n" class="back-link">이전 질문</label>
+    </section>
+    <!-- 질문 7 -->
+    <section class="paper-card step s-q7">
+      <p class="paper-count">일곱 번째 질문 <span>7 / 8</span></p>
+      <h2 class="letter-q">케이크 위에 올려진 딸기나 초콜릿 장식은?</h2>
+      <div class="answers">
+        <label for="q7a" class="answer"><span class="answer-mark">1.</span>가장 맛있는 건 아껴 뒀다가 마지막에 먹는다</label>
+        <label for="q7b" class="answer"><span class="answer-mark">2.</span>기다릴 수 없어! 첫 입으로 바로 먹는다</label>
+      </div>
+      <label for="q6n" class="back-link">이전 질문</label>
+    </section>
+    <!-- 질문 8 -->
+    <section class="paper-card step s-q8">
+      <p class="paper-count">여덟 번째 질문 <span>8 / 8</span></p>
+      <h2 class="letter-q">생일 케이크의 초를 끄며 소원을 빈다면?</h2>
+      <div class="answers">
+        <label for="q8a" class="answer"><span class="answer-mark">1.</span>소중한 사람들이 오래오래 행복하기를</label>
+        <label for="q8b" class="answer"><span class="answer-mark">2.</span>올해 세운 목표를 꼭 이루기를</label>
+      </div>
+      <label for="q7n" class="back-link">이전 질문</label>
+    </section>
+
+    <!-- 결과 1: 피치 요거트 무스 (3번 A x 6번 A) -->
+    <section class="cake-card result r-peach">
+      <p class="card-label">Your cake card</p>
+      <img src="img/cakes/peach.webp" alt="피치 요거트 무스 케이크" class="card-photo">
+      <h2 class="card-name"><span>사랑스러운 분위기 메이커</span>피치 요거트 무스</h2>
+      <p class="card-desc">말랑한 복숭아처럼 다정하고 사랑스러운 당신! 친구들과 모여 웃고 떠들 때 가장 빛나고, 그 자리를 따뜻하게 만드는 타입이에요.</p>
+      <ul class="card-tags"><li>#사랑둥이</li><li>#다정한수다쟁이</li><li>#복숭아빛</li></ul>
+      <p class="card-match">잘 어울리는 케이크 · 레드벨벳 레이스</p>
+      <div class="card-btns">
+        <button type="reset" class="btn btn-line">다시 하기</button>
+        <a href="index.html#showcase" class="btn btn-rose">이 케이크 사러 가기</a>
+      </div>
+    </section>
+
+    <!-- 결과 2: 데이지 크림치즈 (3번 A x 6번 B) -->
+    <section class="cake-card result r-daisy">
+      <p class="card-label">Your cake card</p>
+      <img src="img/cakes/daisy.webp" alt="데이지 크림치즈 케이크" class="card-photo">
+      <h2 class="card-name"><span>포근한 다정함</span>데이지 크림치즈</h2>
+      <p class="card-desc">조용히 곁을 지켜 주는 포근한 당신! 크림치즈처럼 부드럽지만 속이 단단해서, 힘들 때 가장 먼저 생각나는 친구예요.</p>
+      <ul class="card-tags"><li>#조용한위로</li><li>#포근포근</li><li>#믿고먹는맛</li></ul>
+      <p class="card-match">잘 어울리는 케이크 · 샤를로트 티라미수</p>
+      <div class="card-btns">
+        <button type="reset" class="btn btn-line">다시 하기</button>
+        <a href="index.html#showcase" class="btn btn-rose">이 케이크 사러 가기</a>
+      </div>
+    </section>
+
+    <!-- 결과 3: 블루베리 하트 (3번 A x 6번 C) -->
+    <section class="cake-card result r-blueberry">
+      <p class="card-label">Your cake card</p>
+      <img src="img/cakes/blueberry-heart.webp" alt="블루베리 하트 케이크" class="card-photo">
+      <h2 class="card-name"><span>몽글몽글 감성가</span>블루베리 하트</h2>
+      <p class="card-desc">작은 것에도 설레는 감성 가득한 당신! 마음에 드는 장면을 오래 기억하고, 그 마음을 예쁘게 표현할 줄 아는 타입이에요.</p>
+      <ul class="card-tags"><li>#감성충만</li><li>#하트뿅뿅</li><li>#기록하는사람</li></ul>
+      <p class="card-match">잘 어울리는 케이크 · 오렌지 바닐라 번트</p>
+      <div class="card-btns">
+        <button type="reset" class="btn btn-line">다시 하기</button>
+        <a href="index.html#showcase" class="btn btn-rose">이 케이크 사러 가기</a>
+      </div>
+    </section>
+
+    <!-- 결과 4: 레드벨벳 레이스 (3번 B x 6번 A) -->
+    <section class="cake-card result r-redvelvet">
+      <p class="card-label">Your cake card</p>
+      <img src="img/cakes/redvelvet.webp" alt="레드벨벳 레이스 케이크" class="card-photo">
+      <h2 class="card-name"><span>든든한 리더</span>레드벨벳 레이스</h2>
+      <p class="card-desc">앞장서서 모두를 챙기는 듬직한 당신! 레드벨벳처럼 존재감이 확실하고, 문제가 생기면 가장 먼저 해결책을 찾아내요.</p>
+      <ul class="card-tags"><li>#확실한해결사</li><li>#존재감</li><li>#믿음직</li></ul>
+      <p class="card-match">잘 어울리는 케이크 · 피치 요거트 무스</p>
+      <div class="card-btns">
+        <button type="reset" class="btn btn-line">다시 하기</button>
+        <a href="index.html#showcase" class="btn btn-rose">이 케이크 사러 가기</a>
+      </div>
+    </section>
+
+    <!-- 결과 5: 샤를로트 티라미수 (3번 B x 6번 B) -->
+    <section class="cake-card result r-tiramisu">
+      <p class="card-label">Your cake card</p>
+      <img src="img/cakes/tiramisu.webp" alt="샤를로트 티라미수 케이크" class="card-photo">
+      <h2 class="card-name"><span>깊고 차분한 어른</span>샤를로트 티라미수</h2>
+      <p class="card-desc">진한 커피처럼 깊이 있는 당신! 서두르지 않고 차분하게 생각해서, 친구들이 고민 상담을 가장 많이 하는 사람이에요.</p>
+      <ul class="card-tags"><li>#어른스러움</li><li>#고민상담소</li><li>#깊은맛</li></ul>
+      <p class="card-match">잘 어울리는 케이크 · 데이지 크림치즈</p>
+      <div class="card-btns">
+        <button type="reset" class="btn btn-line">다시 하기</button>
+        <a href="index.html#showcase" class="btn btn-rose">이 케이크 사러 가기</a>
+      </div>
+    </section>
+
+    <!-- 결과 6: 피스타치오 피치 (3번 B x 6번 C) -->
+    <section class="cake-card result r-pistachio">
+      <p class="card-label">Your cake card</p>
+      <img src="img/cakes/pistachio.webp" alt="피스타치오 피치 케이크" class="card-photo">
+      <h2 class="card-name"><span>취향이 확실한 탐험가</span>피스타치오 피치</h2>
+      <p class="card-desc">남들과 다른 나만의 길을 찾는 당신! 새로운 맛과 장소를 먼저 발견하고, 한번 꽂히면 끝까지 파고드는 타입이에요.</p>
+      <ul class="card-tags"><li>#취향확실</li><li>#새로운거좋아</li><li>#개성파</li></ul>
+      <p class="card-match">잘 어울리는 케이크 · 라즈베리 다크초코</p>
+      <div class="card-btns">
+        <button type="reset" class="btn btn-line">다시 하기</button>
+        <a href="index.html#showcase" class="btn btn-rose">이 케이크 사러 가기</a>
+      </div>
+    </section>
+
+    <!-- 결과 7: 레몬 크림 (3번 C x 6번 A) -->
+    <section class="cake-card result r-lemon">
+      <p class="card-label">Your cake card</p>
+      <img src="img/cakes/lemon.webp" alt="레몬 크림 케이크" class="card-photo">
+      <h2 class="card-name"><span>톡톡 튀는 비타민</span>레몬 크림</h2>
+      <p class="card-desc">상큼한 레몬처럼 주변에 활력을 불어넣는 당신! 처진 분위기도 금세 살려 내는 모임의 비타민 같은 존재예요.</p>
+      <ul class="card-tags"><li>#인간비타민</li><li>#분위기메이커</li><li>#텐션업</li></ul>
+      <p class="card-match">잘 어울리는 케이크 · 블루베리 하트</p>
+      <div class="card-btns">
+        <button type="reset" class="btn btn-line">다시 하기</button>
+        <a href="index.html#showcase" class="btn btn-rose">이 케이크 사러 가기</a>
+      </div>
+    </section>
+
+    <!-- 결과 8: 라즈베리 다크초코 (3번 C x 6번 B) -->
+    <section class="cake-card result r-raspberry">
+      <p class="card-label">Your cake card</p>
+      <img src="img/cakes/raspberry-choco.webp" alt="라즈베리 다크초코 케이크" class="card-photo">
+      <h2 class="card-name"><span>반전 매력 시크함</span>라즈베리 다크초코</h2>
+      <p class="card-desc">처음엔 시크해 보이지만 알고 보면 누구보다 다정한 당신! 혼자만의 시간을 즐기면서도 친구를 웃게 만드는 반전 매력이 있어요.</p>
+      <ul class="card-tags"><li>#겉시크속따뜻</li><li>#반전매력</li><li>#새콤달콤</li></ul>
+      <p class="card-match">잘 어울리는 케이크 · 피스타치오 피치</p>
+      <div class="card-btns">
+        <button type="reset" class="btn btn-line">다시 하기</button>
+        <a href="index.html#showcase" class="btn btn-rose">이 케이크 사러 가기</a>
+      </div>
+    </section>
+
+    <!-- 결과 9: 오렌지 바닐라 번트 (3번 C x 6번 C) -->
+    <section class="cake-card result r-orange">
+      <p class="card-label">Your cake card</p>
+      <img src="img/cakes/orange.webp" alt="오렌지 바닐라 번트 케이크" class="card-photo">
+      <h2 class="card-name"><span>자유로운 햇살</span>오렌지 바닐라 번트</h2>
+      <p class="card-desc">햇살처럼 밝고 자유로운 당신! 계획 없이 떠난 길에서도 재미를 찾아내고, 주변 사람들까지 기분 좋게 만드는 타입이에요.</p>
+      <ul class="card-tags"><li>#자유로운영혼</li><li>#즉흥여행</li><li>#햇살가득</li></ul>
+      <p class="card-match">잘 어울리는 케이크 · 레몬 크림</p>
+      <div class="card-btns">
+        <button type="reset" class="btn btn-line">다시 하기</button>
+        <a href="index.html#showcase" class="btn btn-rose">이 케이크 사러 가기</a>
+      </div>
+    </section>
+
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <!-- 로고 옆 선물상자: 마우스를 올리면 뚜껑이 열리고 천사가 나옴 -->
+      <div class="footer-brand">
+        <div class="gift">
+          <img src="img/deco/cupid-line.png" alt="" class="footer-cupid">
+          <span class="gift-box"></span>
+          <span class="gift-lid"><span class="gift-bow"></span></span>
+        </div>
+        <!-- 로고 마크 왼쪽, 글자 로고와 소개 문구는 오른쪽에 두 줄로 -->
+        <div class="footer-id">
+          <img src="img/logo.png" alt="" class="footer-logo">
+          <div>
+            <p class="footer-name">Cake Room</p>
+            <p class="footer-tagline">달콤한 하루를 굽는 나의 작은 케이크 방</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h2>Menu</h2>
+        <a href="index.html">홈</a>
+        <a href="test.html">유형 테스트</a>
+        <a href="cake.html">케이크 만들기</a>
+      </div>
+
+      <div class="footer-col">
+        <h2>Help</h2>
+        <p>화 - 일 11:00 - 20:00</p>
+        <p>매주 월요일 휴무</p>
+        <p>홀케이크 예약은 하루 전까지</p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Social</h2>
+        <!-- 과제용 사이트라 실제 계정 없이 링크 모양만 둠 -->
+        <a href="#">Instagram</a>
+        <a href="#">KakaoTalk</a>
+      </div>
+    </div>
+
+    <p class="footer-bottom">&copy; 2026 Cake Room · Baked with love, served with a smile</p>
+  </footer>
+
+</body>
+
+</html>

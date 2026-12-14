@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>케이크 만들기 | Cake Room</title>
+  <meta name="description" content="과일, 크림 모양, 베이스 색을 골라 나만의 케이크를 꾸미고 편지를 써서 선물하는 Cake Room 케이크 만들기 페이지입니다.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&family=Oleo+Script&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="page-builder">
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html">
+        <img src="img/logo.png" alt="Cake Room 홈" class="logo-img">
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="index.html" class="nav-item">홈 (Home)</a>
+        <a href="test.html" class="nav-item">유형 테스트</a>
+        <a href="cake.html" class="nav-item is-active" aria-current="page">케이크 만들기</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="builder-main">
+    <div>
+      <!-- 각 입력의 선택 상태를 이용해 사진 레이어와 옵션을 함께 바꿉니다. -->
+      <input class="builder-input" type="checkbox" id="fruit-strawberry">
+      <input class="builder-input" type="checkbox" id="fruit-cherry">
+      <input class="builder-input" type="checkbox" id="fruit-blueberry">
+      <input class="builder-input" type="checkbox" id="fruit-grape">
+      <input class="builder-input" type="checkbox" id="fruit-peach">
+      <input class="builder-input" type="checkbox" id="fruit-lemon">
+      <input class="builder-input" type="checkbox" id="fruit-apple">
+
+      <input class="builder-input" type="radio" name="cream-shape" id="cream-pearl">
+      <input class="builder-input" type="radio" name="cream-shape" id="cream-wave">
+      <input class="builder-input" type="radio" name="cream-shape" id="cream-twist">
+      <input class="builder-input" type="radio" name="cream-shape" id="cream-star">
+      <input class="builder-input" type="radio" name="cream-shape" id="cream-lace">
+      <input class="builder-input" type="radio" name="cream-shape" id="cream-shell">
+      <input class="builder-input" type="radio" name="cream-shape" id="cream-none" checked>
+
+      <input class="builder-input" type="radio" name="cake-base" id="base-white" checked>
+      <input class="builder-input" type="radio" name="cake-base" id="base-pink">
+      <input class="builder-input" type="radio" name="cake-base" id="base-ivory">
+      <input class="builder-input" type="radio" name="cake-base" id="base-green">
+      <input class="builder-input" type="radio" name="cake-base" id="base-lavender">
+
+      <input class="builder-input" type="checkbox" id="open-letter-modal">
+
+      <div class="builder-layout builder-view">
+        <figure class="builder-preview" role="img" aria-label="선택한 재료와 색이 반영되는 케이크 미리보기">
+          <div class="cake-art" aria-hidden="true">
+            <img class="cake-art__layer cake-art__white" src="img/base/white.jpg" alt="">
+            <img class="cake-art__layer cake-art__pink" src="img/base/pink.jpg" alt="">
+            <img class="cake-art__layer cake-art__ivory" src="img/base/ivory.jpg" alt="">
+            <img class="cake-art__layer cake-art__green" src="img/base/green.jpg" alt="">
+            <img class="cake-art__layer cake-art__lavender" src="img/base/lavender.jpg" alt="">
+            <img class="cake-art__layer cake-art__pearl" src="img/cream/pearl.webp" alt="">
+            <img class="cake-art__layer cake-art__wave" src="img/cream/wave.webp" alt="">
+            <img class="cake-art__layer cake-art__twist" src="img/cream/twist.webp" alt="">
+            <img class="cake-art__layer cake-art__star" src="img/cream/star.webp" alt="">
+            <img class="cake-art__layer cake-art__lace" src="img/cream/lace.webp" alt="">
+            <img class="cake-art__layer cake-art__shell" src="img/cream/shell.webp" alt="">
+            <img class="cake-art__fruit cake-art__cherry" src="img/fruit/cherry.webp" alt="">
+            <img class="cake-art__fruit cake-art__grape" src="img/fruit/grape.webp" alt="">
+            <img class="cake-art__fruit cake-art__blueberry" src="img/fruit/blueberry.webp" alt="">
+            <img class="cake-art__fruit cake-art__strawberry" src="img/fruit/strawberry.webp" alt="">
+            <img class="cake-art__fruit cake-art__lemon" src="img/fruit/lemon.webp" alt="">
+            <img class="cake-art__fruit cake-art__peach" src="img/fruit/peach.webp" alt="">
+            <img class="cake-art__fruit cake-art__apple" src="img/fruit/apple.webp" alt="">
+          </div>
+        </figure>
+
+        <!-- 오른쪽: 메뉴는 안에서 스크롤, 완성 버튼은 아래에 항상 보임 -->
+        <div class="builder-side">
+          <div class="builder-options">
+            <div class="builder-sign">
+              <p class="script-sub">Make your cake</p>
+              <h1>케이크 만들기</h1>
+              <p>고른 재료가 왼쪽 케이크에 바로 올라가요.</p>
+            </div>
+
+            <section class="builder-group" aria-labelledby="fruit-heading">
+              <div class="builder-group__heading">
+                <h2 id="fruit-heading">재료</h2>
+                <span class="builder-badge">중복 선택</span>
+              </div>
+              <div class="builder-strip" tabindex="0" role="group" aria-label="재료 선택, 가로 스크롤">
+                <label class="builder-tile" for="fruit-strawberry">
+                  <span class="builder-tile__art"><img src="img/fruit/strawberry.webp" alt=""></span>
+                  <span>딸기</span>
+                </label>
+                <label class="builder-tile" for="fruit-cherry">
+                  <span class="builder-tile__art"><img src="img/fruit/cherry.webp" alt=""></span>
+                  <span>체리</span>
+                </label>
+                <label class="builder-tile" for="fruit-blueberry">
+                  <span class="builder-tile__art"><img src="img/fruit/blueberry.webp" alt=""></span>
+                  <span>블루베리</span>
+                </label>
+                <label class="builder-tile" for="fruit-grape">
+                  <span class="builder-tile__art"><img src="img/fruit/grape.webp" alt=""></span>
+                  <span>샤인머스캣</span>
+                </label>
+                <label class="builder-tile" for="fruit-peach">
+                  <span class="builder-tile__art"><img src="img/fruit/peach.webp" alt=""></span>
+                  <span>복숭아</span>
+                </label>
+                <label class="builder-tile" for="fruit-lemon">
+                  <span class="builder-tile__art"><img src="img/fruit/lemon.webp" alt=""></span>
+                  <span>레몬</span>
+                </label>
+                <label class="builder-tile" for="fruit-apple">
+                  <span class="builder-tile__art"><img src="img/fruit/apple.webp" alt=""></span>
+                  <span>사과</span>
+                </label>
+              </div>
+            </section>
+
+            <section class="builder-group" aria-labelledby="cream-heading">
+              <div class="builder-group__heading">
+                <h2 id="cream-heading">크림 모양</h2>
+                <span class="builder-badge">1개 선택</span>
+              </div>
+              <div class="builder-strip" tabindex="0" role="group" aria-label="크림 모양 선택, 가로 스크롤">
+                <label class="builder-tile" for="cream-star">
+                  <span class="builder-tile__art builder-tile__art--cream"><img src="img/cream/star.webp" alt=""></span>
+                  <span>별깍지</span>
+                </label>
+                <label class="builder-tile" for="cream-lace">
+                  <span class="builder-tile__art builder-tile__art--cream"><img src="img/cream/lace.webp" alt=""></span>
+                  <span>레이스</span>
+                </label>
+                <label class="builder-tile" for="cream-pearl">
+                  <span class="builder-tile__art builder-tile__art--cream"><img src="img/cream/pearl.webp" alt=""></span>
+                  <span>진주 크림</span>
+                </label>
+                <label class="builder-tile" for="cream-wave">
+                  <span class="builder-tile__art builder-tile__art--cream"><img src="img/cream/wave.webp" alt=""></span>
+                  <span>물결 크림</span>
+                </label>
+                <label class="builder-tile" for="cream-twist">
+                  <span class="builder-tile__art builder-tile__art--cream"><img src="img/cream/twist.webp" alt=""></span>
+                  <span>꼬임 크림</span>
+                </label>
+                <label class="builder-tile" for="cream-shell">
+                  <span class="builder-tile__art builder-tile__art--cream"><img src="img/cream/shell.webp" alt=""></span>
+                  <span>초코 셸</span>
+                </label>
+                <label class="builder-tile" for="cream-none">
+                  <span class="builder-tile__art" aria-hidden="true"><span class="builder-tile__plain"></span></span>
+                  <span>없음</span>
+                </label>
+              </div>
+            </section>
+
+            <section class="builder-group" aria-labelledby="base-heading">
+              <div class="builder-group__heading">
+                <h2 id="base-heading">베이스 색깔</h2>
+              </div>
+              <div class="builder-swatches">
+                <label class="builder-swatch" for="base-white">
+                  <span class="builder-swatch__chip builder-swatch__chip--white"></span>
+                  <span>하양</span>
+                </label>
+                <label class="builder-swatch" for="base-pink">
+                  <span class="builder-swatch__chip builder-swatch__chip--pink"></span>
+                  <span>핑크</span>
+                </label>
+                <label class="builder-swatch" for="base-ivory">
+                  <span class="builder-swatch__chip builder-swatch__chip--ivory"></span>
+                  <span>아이보리</span>
+                </label>
+                <label class="builder-swatch" for="base-green">
+                  <span class="builder-swatch__chip builder-swatch__chip--green"></span>
+                  <span>그린</span>
+                </label>
+                <label class="builder-swatch" for="base-lavender">
+                  <span class="builder-swatch__chip builder-swatch__chip--lavender"></span>
+                  <span>라벤더</span>
+                </label>
+              </div>
+            </section>
+          </div>
+          <label class="builder-finish" for="open-letter-modal">케이크 완성하고 편지 쓰기</label>
+        </div>
+      </div>
+
+      <div class="letter-modal builder-view">
+        <!-- 배경을 누르면 모달 닫기 -->
+        <label for="open-letter-modal" class="modal-bg" aria-hidden="true"></label>
+
+        <div class="modal-box" role="dialog" aria-modal="true" aria-label="케이크와 편지">
+          <label for="open-letter-modal" class="modal-close" title="닫기">&times;</label>
+
+          <!-- 완료 버튼(체크박스)을 누르면 편지지가 봉투 속으로 들어감 -->
+          <input type="checkbox" id="letter-done" class="builder-input">
+
+          <div class="letter-stage">
+            <img src="img/deco/envelope-open.webp" alt="" class="letter-env">
+
+            <!-- 분홍 편지지: 로고, 완성된 케이크, 편지 -->
+            <div class="letter-card">
+              <img src="img/logo.png" alt="Cake Room" class="letter-logo">
+              <div class="letter-cake">
+                <div class="cake-art" aria-hidden="true">
+                  <img class="cake-art__layer cake-art__white" src="img/base/white.jpg" alt="">
+                  <img class="cake-art__layer cake-art__pink" src="img/base/pink.jpg" alt="">
+                  <img class="cake-art__layer cake-art__ivory" src="img/base/ivory.jpg" alt="">
+                  <img class="cake-art__layer cake-art__green" src="img/base/green.jpg" alt="">
+                  <img class="cake-art__layer cake-art__lavender" src="img/base/lavender.jpg" alt="">
+                  <img class="cake-art__layer cake-art__pearl" src="img/cream/pearl.webp" alt="">
+                  <img class="cake-art__layer cake-art__wave" src="img/cream/wave.webp" alt="">
+                  <img class="cake-art__layer cake-art__twist" src="img/cream/twist.webp" alt="">
+                  <img class="cake-art__layer cake-art__star" src="img/cream/star.webp" alt="">
+                  <img class="cake-art__layer cake-art__lace" src="img/cream/lace.webp" alt="">
+                  <img class="cake-art__layer cake-art__shell" src="img/cream/shell.webp" alt="">
+                  <img class="cake-art__fruit cake-art__cherry" src="img/fruit/cherry.webp" alt="">
+                  <img class="cake-art__fruit cake-art__grape" src="img/fruit/grape.webp" alt="">
+                  <img class="cake-art__fruit cake-art__blueberry" src="img/fruit/blueberry.webp" alt="">
+                  <img class="cake-art__fruit cake-art__strawberry" src="img/fruit/strawberry.webp" alt="">
+                  <img class="cake-art__fruit cake-art__lemon" src="img/fruit/lemon.webp" alt="">
+                  <img class="cake-art__fruit cake-art__peach" src="img/fruit/peach.webp" alt="">
+                  <img class="cake-art__fruit cake-art__apple" src="img/fruit/apple.webp" alt="">
+                </div>
+              </div>
+              <textarea class="letter-text" rows="4" aria-label="편지 내용" placeholder="당신을 위해 정성을 담아 만든 특별한 케이크예요.&#10;오늘 하루도 달콤하고 행복한 일만 가득하기를 바라요!&#10;- Cake Room에서"></textarea>
+            </div>
+
+            <img src="img/deco/envelope-front.webp" alt="" class="letter-env letter-env--front">
+            <img src="img/deco/seal-pink.webp" alt="" class="letter-seal">
+            <div class="letter-done-msg">
+              <p class="letter-done-script">Your letter is ready</p>
+              <p class="letter-done-title">편지가 완성됐어요!</p>
+            </div>
+          </div>
+
+          <div class="modal-btns modal-btns--write">
+            <label for="open-letter-modal" class="btn btn-line">케이크 다시 꾸미기</label>
+            <label for="letter-done" class="btn btn-rose">완료</label>
+          </div>
+          <div class="modal-btns modal-btns--done">
+            <label for="letter-done" class="btn btn-line">편지 다시 쓰기</label>
+            <label for="open-letter-modal" class="btn btn-line">닫기</label>
+            <!-- 실제 공유는 자바스크립트가 필요해서 버튼 디자인만 둠 -->
+            <button type="button" class="btn btn-rose btn-share">공유하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <!-- 로고 옆 선물상자: 마우스를 올리면 뚜껑이 열리고 천사가 나옴 -->
+      <div class="footer-brand">
+        <div class="gift">
+          <img src="img/deco/cupid-line.png" alt="" class="footer-cupid">
+          <span class="gift-box"></span>
+          <span class="gift-lid"><span class="gift-bow"></span></span>
+        </div>
+        <!-- 로고 마크 왼쪽, 글자 로고와 소개 문구는 오른쪽에 두 줄로 -->
+        <div class="footer-id">
+          <img src="img/logo.png" alt="" class="footer-logo">
+          <div>
+            <p class="footer-name">Cake Room</p>
+            <p class="footer-tagline">달콤한 하루를 굽는 나의 작은 케이크 방</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h2>Menu</h2>
+        <a href="index.html">홈</a>
+        <a href="test.html">유형 테스트</a>
+        <a href="cake.html">케이크 만들기</a>
+      </div>
+
+      <div class="footer-col">
+        <h2>Help</h2>
+        <p>화 - 일 11:00 - 20:00</p>
+        <p>매주 월요일 휴무</p>
+        <p>홀케이크 예약은 하루 전까지</p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Social</h2>
+        <!-- 과제용 사이트라 실제 계정 없이 링크 모양만 둠 -->
+        <a href="#">Instagram</a>
+        <a href="#">KakaoTalk</a>
+      </div>
+    </div>
+
+    <p class="footer-bottom">&copy; 2026 Cake Room · Baked with love, served with a smile</p>
+  </footer>
+
+</body>
+
+</html>
