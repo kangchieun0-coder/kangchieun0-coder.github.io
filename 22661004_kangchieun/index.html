@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cake Room</title>
+  <meta name="description" content="좋아하는 음식 케이크를 소개하는 Cake Room의 메인 페이지입니다. 오늘의 진열장, 케이크 유형 테스트, 케이크 만들기로 이어집니다.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&family=Oleo+Script&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="page-home">
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html">
+        <img src="img/logo.png" alt="Cake Room 홈" class="logo-img">
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="index.html" class="nav-item is-active" aria-current="page">홈 (Home)</a>
+        <a href="test.html" class="nav-item">유형 테스트</a>
+        <a href="cake.html" class="nav-item">케이크 만들기</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- 1. 첫 화면: 케이크 사진 슬라이드 + 왼쪽 위 필기체 문구 -->
+    <section class="hero">
+      <div class="slider">
+        <!-- 자동/수동 상태 제어 -->
+        <input type="radio" name="slide" id="auto-slide" class="slide-radio" aria-label="자동재생" checked>
+        <input type="radio" name="slide" id="slide1" class="slide-radio" aria-label="1번 사진 선택">
+        <input type="radio" name="slide" id="slide2" class="slide-radio" aria-label="2번 사진 선택">
+        <input type="radio" name="slide" id="slide3" class="slide-radio" aria-label="3번 사진 선택">
+        <input type="radio" name="slide" id="slide4" class="slide-radio" aria-label="4번 사진 선택">
+
+        <div class="slider-track">
+          <div class="slide"><img src="img/cake01.jpg" alt="딸기 생크림 케이크"></div>
+          <div class="slide"><img src="img/cake02.jpg" alt="바닐라 플라워 케이크"></div>
+          <div class="slide"><img src="img/cake03.jpg" alt="피스타치오 딸기 케이크"></div>
+          <div class="slide"><img src="img/cake04.jpg" alt="하트 초코 케이크"></div>
+          <!-- 무한 반복을 자연스럽게 잇는 첫 사진 복제본 -->
+          <div class="slide" aria-hidden="true"><img src="img/cake01.jpg" alt=""></div>
+        </div>
+
+        <div class="hero-text">
+          <p class="script-title">Cake Room</p>
+          <h1 class="hand-title">달콤한 하루를 굽는<br>나의 작은 케이크 방</h1>
+        </div>
+
+        <div class="slider-indicators">
+          <label for="slide1" class="indicator dot1"></label>
+          <label for="slide2" class="indicator dot2"></label>
+          <label for="slide3" class="indicator dot3"></label>
+          <label for="slide4" class="indicator dot4"></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 진열장: 케이크에 마우스를 올리면 아래에 가격 카드가 나타남 -->
+    <section class="showcase lace-top" id="showcase">
+      <div class="section-head">
+        <p class="script-sub">Today's showcase</p>
+        <h2>오늘의 진열장</h2>
+        <p>케이크 위에 마우스를 올리면 가격 카드가, 누르면 자세한 설명이 나와요.</p>
+      </div>
+
+      <!-- 케이크를 누르면 상세 팝업이 열림 (체크박스 + label) -->
+      <input type="checkbox" id="cake-detail-1" class="detail-toggle">
+      <input type="checkbox" id="cake-detail-2" class="detail-toggle">
+      <input type="checkbox" id="cake-detail-3" class="detail-toggle">
+      <input type="checkbox" id="cake-detail-4" class="detail-toggle">
+      <input type="checkbox" id="cake-detail-5" class="detail-toggle">
+      <input type="checkbox" id="cake-detail-6" class="detail-toggle">
+      <input type="checkbox" id="cake-detail-7" class="detail-toggle">
+      <input type="checkbox" id="cake-detail-8" class="detail-toggle">
+      <input type="checkbox" id="cake-detail-9" class="detail-toggle">
+
+      <div class="cabinet">
+        <!-- 위 대리석 상판 + 조명 -->
+        <div class="cabinet-top"></div>
+        <div class="cabinet-glass">
+          <!-- 진열장 넘기기: 라디오 3개로 1~3쪽 위치를 기억 (JS 없음) -->
+          <input type="radio" name="shelf-page" id="shelf-1" class="shelf-radio" checked>
+          <input type="radio" name="shelf-page" id="shelf-2" class="shelf-radio">
+          <input type="radio" name="shelf-page" id="shelf-3" class="shelf-radio">
+
+          <label for="shelf-1" class="shelf-arrow prev p2" title="이전 케이크">&lsaquo;</label>
+          <label for="shelf-2" class="shelf-arrow prev p3" title="이전 케이크">&lsaquo;</label>
+          <label for="shelf-2" class="shelf-arrow next p1" title="다음 케이크">&rsaquo;</label>
+          <label for="shelf-3" class="shelf-arrow next p2" title="다음 케이크">&rsaquo;</label>
+
+          <div class="shelf-view">
+          <ul class="shelf">
+            <li class="cake-item">
+              <label for="cake-detail-1" class="cake-open">
+                <img src="img/cakes/peach.webp" alt="피치 요거트 무스 케이크" class="cake-photo">
+              </label>
+              <div class="cake-note">
+                <h3>피치 요거트 무스</h3>
+                <p>복숭아 요거트 무스를 매끈하게 덮은 타원형 케이크예요.</p>
+                <p class="price">₩ 38,000</p>
+              </div>
+            </li>
+            <li class="cake-item">
+              <label for="cake-detail-2" class="cake-open">
+                <img src="img/cakes/pistachio.webp" alt="피스타치오 피치 케이크" class="cake-photo">
+              </label>
+              <div class="cake-note">
+                <h3>피스타치오 피치</h3>
+                <p>고소한 피스타치오 크림에 초콜릿 조각을 꽂은 육각 케이크예요.</p>
+                <p class="price">₩ 42,000</p>
+              </div>
+            </li>
+            <li class="cake-item">
+              <label for="cake-detail-3" class="cake-open">
+                <img src="img/cakes/lemon.webp" alt="레몬 크림 케이크" class="cake-photo">
+              </label>
+              <div class="cake-note">
+                <h3>레몬 크림</h3>
+                <p>상큼한 레몬 커드와 생크림을 담은 노란 케이크예요.</p>
+                <p class="price">₩ 36,000</p>
+              </div>
+            </li>
+            <li class="cake-item">
+              <label for="cake-detail-4" class="cake-open">
+                <img src="img/cakes/raspberry-choco.webp" alt="라즈베리 다크초코 케이크" class="cake-photo">
+              </label>
+              <div class="cake-note">
+                <h3>라즈베리 다크초코</h3>
+                <p>진한 초콜릿 돔에 핑크 레이스를 두른 케이크예요.</p>
+                <p class="price">₩ 39,000</p>
+              </div>
+            </li>
+            <li class="cake-item">
+              <label for="cake-detail-5" class="cake-open">
+                <img src="img/cakes/orange.webp" alt="오렌지 바닐라 번트 케이크" class="cake-photo">
+              </label>
+              <div class="cake-note">
+                <h3>오렌지 바닐라 번트</h3>
+                <p>오렌지 글레이즈를 흘린 둥근 왕관 모양 케이크예요.</p>
+                <p class="price">₩ 35,000</p>
+              </div>
+            </li>
+            <li class="cake-item">
+              <label for="cake-detail-6" class="cake-open">
+                <img src="img/cakes/tiramisu.webp" alt="샤를로트 티라미수 케이크" class="cake-photo">
+              </label>
+              <div class="cake-note">
+                <h3>샤를로트 티라미수</h3>
+                <p>레이디핑거로 둘러싼 진한 커피 향 티라미수예요.</p>
+                <p class="price">₩ 44,000</p>
+              </div>
+            </li>
+            <li class="cake-item">
+              <label for="cake-detail-7" class="cake-open">
+                <img src="img/cakes/blueberry-heart.webp" alt="블루베리 하트 케이크" class="cake-photo">
+              </label>
+              <div class="cake-note">
+                <h3>블루베리 하트</h3>
+                <p>라벤더 크림과 블루베리를 담은 하트 모양 홀케이크예요.</p>
+                <p class="price">₩ 34,000</p>
+              </div>
+            </li>
+            <li class="cake-item">
+              <label for="cake-detail-8" class="cake-open">
+                <img src="img/cakes/redvelvet.webp" alt="레드벨벳 레이스 케이크" class="cake-photo">
+              </label>
+              <div class="cake-note">
+                <h3>레드벨벳 레이스</h3>
+                <p>붉은 시트와 크림치즈를 층층이 쌓은 리본 케이크예요.</p>
+                <p class="price">₩ 39,000</p>
+              </div>
+            </li>
+            <li class="cake-item">
+              <label for="cake-detail-9" class="cake-open">
+                <img src="img/cakes/daisy.webp" alt="데이지 크림치즈 케이크" class="cake-photo">
+              </label>
+              <div class="cake-note">
+                <h3>데이지 크림치즈</h3>
+                <p>크림치즈 위에 작은 데이지를 얹은 포근한 케이크예요.</p>
+                <p class="price">₩ 36,000</p>
+              </div>
+            </li>
+          </ul>
+          </div>
+
+          <div class="shelf-dots">
+            <label for="shelf-1" title="1쪽"></label>
+            <label for="shelf-2" title="2쪽"></label>
+            <label for="shelf-3" title="3쪽"></label>
+          </div>
+        </div>
+        <!-- 아래 수납장: 가운데 명판 + 문 두 짝 -->
+        <!-- 스크롤하면 양옆으로 걷히는 커튼 -->
+        <span class="curtain curtain-left"></span>
+        <span class="curtain curtain-right"></span>
+        <div class="cabinet-base"><p class="cabinet-plate">Cake Room &middot; Since 2026</p></div>
+      </div>
+
+      <div class="detail-modal d-1">
+        <label for="cake-detail-1" class="modal-bg"></label>
+        <div class="detail-box" role="dialog" aria-modal="true" aria-label="피치 요거트 무스 상세 정보">
+          <label for="cake-detail-1" class="detail-close" title="닫기">&times;</label>
+          <h3 class="detail-name">피치 요거트 무스</h3>
+          <p class="detail-en">Peach Yogurt Mousse</p>
+          <img src="img/cakes/peach.webp" alt="피치 요거트 무스 케이크" class="detail-photo">
+          <p class="detail-price">₩ 38,000</p>
+          <p class="detail-desc">새콤한 플레인 요거트 무스 안에 백도 콩포트를 숨겼어요. 겉은 복숭아빛 글라사주로 매끈하게 덮고 바닐라 크림을 동글동글 짜 올렸어요.</p>
+          <dl class="detail-info">
+            <dt>이런 날 좋아요</dt>
+            <dd>친구 생일 파티 날</dd>
+            <dt>원산지 정보</dt>
+            <dd>백도(국산, 청도), 요거트(국산), 생크림(국산), 밀가루(미국산)</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="detail-modal d-2">
+        <label for="cake-detail-2" class="modal-bg"></label>
+        <div class="detail-box" role="dialog" aria-modal="true" aria-label="피스타치오 피치 상세 정보">
+          <label for="cake-detail-2" class="detail-close" title="닫기">&times;</label>
+          <h3 class="detail-name">피스타치오 피치</h3>
+          <p class="detail-en">Pistachio Peach Cake</p>
+          <img src="img/cakes/pistachio.webp" alt="피스타치오 피치 케이크" class="detail-photo">
+          <p class="detail-price">₩ 42,000</p>
+          <p class="detail-desc">구운 피스타치오를 곱게 갈아 넣은 크림으로 육각형 케이크를 덮었어요. 복숭아 크림 장미와 다크 초콜릿 조각으로 개성 있게 꾸몄어요.</p>
+          <dl class="detail-info">
+            <dt>이런 날 좋아요</dt>
+            <dd>새로운 맛에 도전하고 싶은 날</dd>
+            <dt>원산지 정보</dt>
+            <dd>피스타치오(이탈리아산), 다크 초콜릿(벨기에산), 생크림(국산), 밀가루(미국산)</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="detail-modal d-3">
+        <label for="cake-detail-3" class="modal-bg"></label>
+        <div class="detail-box" role="dialog" aria-modal="true" aria-label="레몬 크림 상세 정보">
+          <label for="cake-detail-3" class="detail-close" title="닫기">&times;</label>
+          <h3 class="detail-name">레몬 크림</h3>
+          <p class="detail-en">Lemon Cream Cake</p>
+          <img src="img/cakes/lemon.webp" alt="레몬 크림 케이크" class="detail-photo">
+          <p class="detail-price">₩ 36,000</p>
+          <p class="detail-desc">직접 끓인 레몬 커드를 시트 사이에 바르고, 가벼운 레몬 생크림으로 겉을 감쌌어요. 위에 얹은 생레몬 슬라이스가 상큼함을 더해 줘요.</p>
+          <dl class="detail-info">
+            <dt>이런 날 좋아요</dt>
+            <dd>기분 전환이 필요한 날</dd>
+            <dt>원산지 정보</dt>
+            <dd>레몬(미국산), 생크림(국산), 버터(뉴질랜드산), 밀가루(미국산)</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="detail-modal d-4">
+        <label for="cake-detail-4" class="modal-bg"></label>
+        <div class="detail-box" role="dialog" aria-modal="true" aria-label="라즈베리 다크초코 상세 정보">
+          <label for="cake-detail-4" class="detail-close" title="닫기">&times;</label>
+          <h3 class="detail-name">라즈베리 다크초코</h3>
+          <p class="detail-en">Raspberry Dark Chocolate</p>
+          <img src="img/cakes/raspberry-choco.webp" alt="라즈베리 다크초코 케이크" class="detail-photo">
+          <p class="detail-price">₩ 39,000</p>
+          <p class="detail-desc">다크 초콜릿 무스 안에 새콤한 라즈베리 콩포트를 넣고 반짝이는 초콜릿으로 감쌌어요. 핑크 레이스와 머랭으로 달콤함을 살짝 더했어요.</p>
+          <dl class="detail-info">
+            <dt>이런 날 좋아요</dt>
+            <dd>연인과의 기념일</dd>
+            <dt>원산지 정보</dt>
+            <dd>다크 초콜릿(벨기에산), 라즈베리(칠레산), 생크림(국산), 계란(국산)</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="detail-modal d-5">
+        <label for="cake-detail-5" class="modal-bg"></label>
+        <div class="detail-box" role="dialog" aria-modal="true" aria-label="오렌지 바닐라 번트 상세 정보">
+          <label for="cake-detail-5" class="detail-close" title="닫기">&times;</label>
+          <h3 class="detail-name">오렌지 바닐라 번트</h3>
+          <p class="detail-en">Orange Vanilla Bundt</p>
+          <img src="img/cakes/orange.webp" alt="오렌지 바닐라 번트 케이크" class="detail-photo">
+          <p class="detail-price">₩ 35,000</p>
+          <p class="detail-desc">오렌지 제스트를 넣은 버터 반죽을 번트 틀에 구워 바닐라 글레이즈를 흘렸어요. 위에는 오렌지 조각과 크림을 둘러 화사하게 마무리했어요.</p>
+          <dl class="detail-info">
+            <dt>이런 날 좋아요</dt>
+            <dd>햇살 좋은 주말 피크닉</dd>
+            <dt>원산지 정보</dt>
+            <dd>오렌지(미국산), 버터(뉴질랜드산), 바닐라빈(마다가스카르산), 밀가루(미국산)</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="detail-modal d-6">
+        <label for="cake-detail-6" class="modal-bg"></label>
+        <div class="detail-box" role="dialog" aria-modal="true" aria-label="샤를로트 티라미수 상세 정보">
+          <label for="cake-detail-6" class="detail-close" title="닫기">&times;</label>
+          <h3 class="detail-name">샤를로트 티라미수</h3>
+          <p class="detail-en">Charlotte Tiramisu</p>
+          <img src="img/cakes/tiramisu.webp" alt="샤를로트 티라미수 케이크" class="detail-photo">
+          <p class="detail-price">₩ 44,000</p>
+          <p class="detail-desc">에스프레소에 적신 레이디핑거로 벽을 세우고 마스카르포네 크림을 가득 채웠어요. 위에는 코코아 파우더를 듬뿍, 옆에는 리본을 묶었어요.</p>
+          <dl class="detail-info">
+            <dt>이런 날 좋아요</dt>
+            <dd>조용히 커피 한잔하는 오후</dd>
+            <dt>원산지 정보</dt>
+            <dd>마스카르포네(이탈리아산), 에스프레소 원두(콜롬비아산), 코코아(네덜란드산), 계란(국산)</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="detail-modal d-7">
+        <label for="cake-detail-7" class="modal-bg"></label>
+        <div class="detail-box" role="dialog" aria-modal="true" aria-label="블루베리 하트 상세 정보">
+          <label for="cake-detail-7" class="detail-close" title="닫기">&times;</label>
+          <h3 class="detail-name">블루베리 하트</h3>
+          <p class="detail-en">Blueberry Lavender Heart</p>
+          <img src="img/cakes/blueberry-heart.webp" alt="블루베리 하트 케이크" class="detail-photo">
+          <p class="detail-price">₩ 34,000</p>
+          <p class="detail-desc">은은한 라벤더 향 버터크림에 블루베리 잼을 켜켜이 넣었어요. 하트 테두리를 레이스와 크림으로 장식해서 고백하는 날 선물로 좋아요.</p>
+          <dl class="detail-info">
+            <dt>이런 날 좋아요</dt>
+            <dd>마음을 전하고 싶은 날</dd>
+            <dt>원산지 정보</dt>
+            <dd>블루베리(국산), 라벤더(프랑스산), 버터(뉴질랜드산), 밀가루(미국산)</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="detail-modal d-8">
+        <label for="cake-detail-8" class="modal-bg"></label>
+        <div class="detail-box" role="dialog" aria-modal="true" aria-label="레드벨벳 레이스 상세 정보">
+          <label for="cake-detail-8" class="detail-close" title="닫기">&times;</label>
+          <h3 class="detail-name">레드벨벳 레이스</h3>
+          <p class="detail-en">Red Velvet Lace Cake</p>
+          <img src="img/cakes/redvelvet.webp" alt="레드벨벳 레이스 케이크" class="detail-photo">
+          <p class="detail-price">₩ 39,000</p>
+          <p class="detail-desc">촉촉한 레드벨벳 시트 사이에 크림치즈 크림을 두껍게 채웠어요. 단면이 그대로 보이게 마무리하고 레이스와 리본으로 포인트를 줬어요.</p>
+          <dl class="detail-info">
+            <dt>이런 날 좋아요</dt>
+            <dd>축하할 일이 생긴 날</dd>
+            <dt>원산지 정보</dt>
+            <dd>크림치즈(호주산), 코코아(네덜란드산), 계란(국산), 밀가루(미국산)</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="detail-modal d-9">
+        <label for="cake-detail-9" class="modal-bg"></label>
+        <div class="detail-box" role="dialog" aria-modal="true" aria-label="데이지 크림치즈 상세 정보">
+          <label for="cake-detail-9" class="detail-close" title="닫기">&times;</label>
+          <h3 class="detail-name">데이지 크림치즈</h3>
+          <p class="detail-en">Daisy Cream Cheese Cake</p>
+          <img src="img/cakes/daisy.webp" alt="데이지 크림치즈 케이크" class="detail-photo">
+          <p class="detail-price">₩ 36,000</p>
+          <p class="detail-desc">부드러운 크림치즈 프로스팅으로 감싸고 아래는 버터 쿠키 크럼블로 고소하게 마무리했어요. 위에 올린 데이지는 먹을 수 있는 식용꽃이에요.</p>
+          <dl class="detail-info">
+            <dt>이런 날 좋아요</dt>
+            <dd>가족과 함께하는 저녁</dd>
+            <dt>원산지 정보</dt>
+            <dd>크림치즈(호주산), 버터(뉴질랜드산), 식용꽃(국산), 밀가루(미국산)</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 테이블 위 초대장: 스크롤하면 큐피드가 튀어나옴, 누르면 테스트로 이동 -->
+    <section class="invite-table lace-top">
+      <div class="section-head">
+        <p class="script-sub">An invitation for you</p>
+        <h2>당신에게 온 초대장</h2>
+        <p>초대장을 누르면 나와 어울리는 케이크를 찾는 테스트가 시작돼요.</p>
+      </div>
+
+      <div class="invite-stage">
+        <img src="img/deco/cupid-line.png" alt="" class="cupid">
+        <!-- 편지 봉투: 실링 왁스에 마우스를 올리면 봉투가 열리고 편지지가 위로 올라옴
+             (~ 선택자를 쓰려고 마우스가 닿는 투명한 왁스 영역을 맨 앞에 두고,
+              겹치는 순서는 z-index로 정함) -->
+        <a href="test.html" class="invite-card">
+          <span class="seal-hit"></span>
+          <span class="invite-letter">
+            <span class="invite-small">Cake Room 케이크 유형 테스트</span>
+            <span class="invite-script">You're invited</span>
+            <span class="invite-text">여덟 개의 질문에 답하고 나와 꼭 닮은 케이크 카드를 받아 가세요.</span>
+            <span class="invite-go">테스트 시작하기 &rarr;</span>
+          </span>
+          <img src="img/deco/seal-pink.webp" alt="" class="invite-seal">
+          <img src="img/deco/envelope-open.webp" alt="" class="env-open">
+          <img src="img/deco/envelope-front.webp" alt="" class="env-front">
+          <span class="env-closed">
+            <span class="env-to">To. my sweet friend</span>
+            <span class="invite-open">실링 왁스에 마우스를 올려 보세요</span>
+          </span>
+        </a>
+      </div>
+      <div class="table-top"></div>
+    </section>
+
+    <!-- 4. 웹사이트 소개 -->
+    <section class="about lace-top">
+      <div class="section-head">
+        <p class="script-sub">About Cake Room</p>
+        <h2>Cake Room은 이런 곳이에요</h2>
+        <p>
+          생일, 기념일, 아무 일 없는 평범한 날에도 케이크 한 조각이면 하루가 특별해져요.
+          그 마음을 담아 케이크를 보고, 고르고, 만들어 볼 수 있는 공간을 만들었어요.
+        </p>
+      </div>
+      <ol class="about-list">
+        <li tabindex="0">
+          <h3>진열장 구경하기</h3>
+          <p>제가 좋아하는 케이크 네 가지를 진열장에 담았어요. 하나씩 올려 보며 맛과 이야기를 읽어 보세요.</p>
+        </li>
+        <li tabindex="0">
+          <h3>케이크 유형 테스트</h3>
+          <p>편지지에 적힌 질문에 답하면 나와 어울리는 케이크 카드를 받을 수 있어요.</p>
+        </li>
+        <li tabindex="0">
+          <h3>케이크 만들기와 선물</h3>
+          <p>과일, 크림, 색을 골라 나만의 케이크를 만들고 편지와 함께 선물해 보세요.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 5. 테이블 세팅: 가운데 접시를 누르면 케이크 만들기로 이동 -->
+    <section class="kitchen lace-top" aria-label="케이크 만들기로 가는 테이블">
+      <div class="place-setting">
+        <img src="img/deco/whisk.webp" alt="" class="cutlery">
+        <a href="cake.html" class="plate" aria-label="케이크 직접 만들고 선물하기">
+          <span class="plate-script">Make &amp; Gift</span>
+        </a>
+        <div class="cutlery-pair">
+          <img src="img/deco/spatula.webp" alt="" class="cutlery">
+          <img src="img/deco/tongs.webp" alt="" class="cutlery">
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 오른쪽 아래 고정 버튼: 누르면 맨 위로 (html의 scroll-behavior: smooth로 부드럽게 이동) -->
+  <a href="#top" class="to-top" aria-label="맨 위로">TOP</a>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <!-- 로고 옆 선물상자: 마우스를 올리면 뚜껑이 열리고 천사가 나옴 -->
+      <div class="footer-brand">
+        <div class="gift">
+          <img src="img/deco/cupid-line.png" alt="" class="footer-cupid">
+          <span class="gift-box"></span>
+          <span class="gift-lid"><span class="gift-bow"></span></span>
+        </div>
+        <!-- 로고 마크 왼쪽, 글자 로고와 소개 문구는 오른쪽에 두 줄로 -->
+        <div class="footer-id">
+          <img src="img/logo.png" alt="" class="footer-logo">
+          <div>
+            <p class="footer-name">Cake Room</p>
+            <p class="footer-tagline">달콤한 하루를 굽는 나의 작은 케이크 방</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h2>Menu</h2>
+        <a href="index.html">홈</a>
+        <a href="test.html">유형 테스트</a>
+        <a href="cake.html">케이크 만들기</a>
+      </div>
+
+      <div class="footer-col">
+        <h2>Help</h2>
+        <p>화 - 일 11:00 - 20:00</p>
+        <p>매주 월요일 휴무</p>
+        <p>홀케이크 예약은 하루 전까지</p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Social</h2>
+        <!-- 과제용 사이트라 실제 계정 없이 링크 모양만 둠 -->
+        <a href="#">Instagram</a>
+        <a href="#">KakaoTalk</a>
+      </div>
+    </div>
+
+    <p class="footer-bottom">&copy; 2026 Cake Room · Baked with love, served with a smile</p>
+  </footer>
+
+</body>
+
+</html>
